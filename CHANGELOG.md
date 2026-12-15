@@ -3,6 +3,10 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.1.1] - 2026-12-16
+### Added
+- Tracked `frontend/package.json`, `package-lock.json`, `vite.config.js`, `eslint.config.js`, and `public/` assets in Git for clean-machine frontend setup.
+
 ## [1.1.0] - 2026-12-16
 ### Added
 - Redesigned multi-section clinical chatbot UI (`frontend/src/components/`, `frontend/src/sections/`, `frontend/src/api.js`, `frontend/src/icons.jsx`) with sidebar navigation separating four focused sections:
