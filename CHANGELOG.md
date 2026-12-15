@@ -3,6 +3,11 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.0.3] - 2026-12-16
+### Changed
+- Rebuilt `frontend/src/App.jsx` & `App.css` with a cleaner, focused layout: shows current KG version (`KG v1.0`), node/edge counts, live 3-pipeline status (`Ingestion`, `Q&A Serving`, `Evaluation`), evaluation score cards, formatted answers without raw markdown syntax, concise citations, and traversed graph paths.
+- Added `GET /eval/report` and `GET /pipelines/status` endpoints to `backend/qa_pipeline/api.py`.
+
 ## [1.0.2] - 2026-12-16
 ### Changed
 - Improved `qa_pipeline` out-of-scope refusal logic using core clinical term coverage ratio (`step3_evidence_assembly.py`) and plural-aware clinical intent matching (`step1_question_understanding.py`).
