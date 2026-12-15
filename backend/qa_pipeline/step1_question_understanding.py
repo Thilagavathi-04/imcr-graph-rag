@@ -16,6 +16,18 @@ _STOPWORDS = {
     "stw", "workflow", "patient", "patients", "management", "manage", "treat",
     "treatment", "recommended", "recommendation", "first", "line", "used", "use",
     "give", "given", "tell", "me", "explain", "list", "show", "describe",
+    "red", "flag", "flags", "danger", "sign", "signs", "warning", "symptom",
+    "symptoms", "investigation", "investigations", "drug", "drugs", "dose",
+    "doses", "dosage", "protocol", "initial", "referral", "criteria", "criterion",
+    "care", "level", "evaluated", "treated", "diagnosed", "managed", "according",
+}
+
+GENERIC_MODIFIERS = {
+    "disease", "disorder", "disorders", "syndrome", "acute", "chronic",
+    "severe", "mild", "moderate", "early", "late", "adult", "adults",
+    "child", "children", "paediatric", "pediatric", "newborn", "infant",
+    "image", "guided", "surgical", "medical", "clinical", "therapy",
+    "dosing", "city", "population", "recommend", "recommended",
 }
 
 _INTENT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [

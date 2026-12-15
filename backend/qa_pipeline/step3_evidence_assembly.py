@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from shared.schemas import Citation, GraphEdgeView
-from qa_pipeline.step1_question_understanding import ParsedQuestion
+from qa_pipeline.step1_question_understanding import GENERIC_MODIFIERS, ParsedQuestion
 
 
 @dataclass
@@ -34,19 +34,55 @@ def assemble_evidence(
 
     top_score = float(seed_nodes[0].get("score", 0.0))
 
-    # Check actual lexical/clinical term overlap between question terms and retrieved nodes
-    haystack = " ".join(
+    # Core subject terms (excluding generic clinical modifiers like "disease", "acute", "protocol")
+    core_terms = [
+        t for t in parsed.expanded_terms
+        if t not in GENERIC_MODIFIERS and len(t) >= 2
+    ]
+    if not core_terms:
+        core_terms = parsed.expanded_terms
+
+    # Check lexical/clinical term overlap against top retrieved Guideline / Condition / seed nodes
+    top_haystack = " ".join(
         f"{n.get('name', '')} {n.get('guideline_name', '')} {n.get('description', '')}".lower()
         for n in seed_nodes[:5]
     )
-    matched_terms = [t for t in parsed.expanded_terms if t in haystack]
+    matched_core = [t for t in core_terms if t in top_haystack]
 
-    if top_score < 0.8 or len(matched_terms) == 0:
+    # Also check if any key_term (excluding generic modifiers) is a specific named entity
+    # that has zero presence in top_haystack when score is weak
+    core_key_terms = [t for t in parsed.key_terms if t not in GENERIC_MODIFIERS]
+
+    if top_score < 1.2 or len(matched_core) == 0:
         return AssembledEvidence(
             sufficient=False,
             refusal_reason=(
                 "The retrieved ICMR Standard Treatment Workflow sources do not contain sufficient "
                 "direct evidence to answer this question reliably."
+            ),
+            top_score=top_score,
+        )
+
+    # Check core key-term coverage ratio (prevents 1-word accidental matches on out-of-scope queries)
+    core_key_hits = sum(
+        1 for kt in core_key_terms
+        if kt in top_haystack or any(exp in top_haystack for exp in parsed.expanded_terms if exp != kt and kt in parsed.key_terms)
+    )
+    # Direct per-key-term match including its abbreviation/synonym expansions
+    from shared.text_utils import CLINICAL_ABBREVIATIONS
+    matched_key_count = 0
+    for kt in core_key_terms:
+        candidates = [kt] + CLINICAL_ABBREVIATIONS.get(kt, [])
+        if any(c in top_haystack for c in candidates):
+            matched_key_count += 1
+
+    coverage_ratio = (matched_key_count / len(core_key_terms)) if core_key_terms else 1.0
+    if coverage_ratio < 0.45:
+        return AssembledEvidence(
+            sufficient=False,
+            refusal_reason=(
+                "The retrieved ICMR Standard Treatment Workflow sources do not cover all core "
+                "clinical concepts in this question."
             ),
             top_score=top_score,
         )

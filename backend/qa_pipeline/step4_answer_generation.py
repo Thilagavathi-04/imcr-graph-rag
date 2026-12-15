@@ -46,7 +46,7 @@ def _build_deterministic_answer(parsed: ParsedQuestion, evidence: AssembledEvide
         if not items:
             continue
         lines.append(f"**{_CATEGORY_LABELS.get(cat, cat)}:**")
-        for item in items[:6]:
+        for item in items[:10]:
             lines.append(f"- {item}")
         lines.append("")
 

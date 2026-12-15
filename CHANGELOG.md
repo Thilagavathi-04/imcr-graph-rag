@@ -3,6 +3,13 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.0.2] - 2026-12-16
+### Changed
+- Improved `qa_pipeline` out-of-scope refusal logic using core clinical term coverage ratio (`step3_evidence_assembly.py`) and plural-aware clinical intent matching (`step1_question_understanding.py`).
+- Improved `ingestion_pipeline` PDF magic-byte validation (`step1_discovery.py`), graceful `pdfplumber` fallback to PyMuPDF table extraction, and PaddleOCR CPU configuration (`step2_extraction.py`).
+- Generated `snapshots/kg_v1.0/` (14,199 nodes, 14,693 relationships, `validation_passed: true`) and loaded into Neo4j.
+- Generated independent 35-question evaluation report (`reports/eval_report_v1.0.json` and `.md`): 96.7% guideline retrieval accuracy, 96.7% citation accuracy, 80.0% refusal accuracy, 3.3% false refusal rate.
+
 ## [1.0.1] - 2026-12-16
 ### Added
 - `backend/shared/`: Shared Pydantic schemas, configuration, Neo4j client, clinical abbreviation/synonym expansion, and filler/duplicate filtering.
