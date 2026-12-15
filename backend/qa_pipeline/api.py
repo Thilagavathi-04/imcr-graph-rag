@@ -107,6 +107,7 @@ def eval_report():
         "kg_version": data.get("kg_version", settings.kg_version),
         "evaluated_at": data.get("evaluated_at"),
         "summary": data.get("summary", {}),
+        "results": data.get("results", []),
     }
 
 

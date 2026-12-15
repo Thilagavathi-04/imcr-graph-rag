@@ -1,6 +1,6 @@
 {
   "kg_version": "v1.0",
-  "evaluated_at": "2026-12-15T23:32:46.559169+00:00",
+  "evaluated_at": "2026-12-15T23:55:17.421395+00:00",
   "api_base_url": "http://localhost:8000",
   "summary": {
     "total_questions": 35,
@@ -10,7 +10,7 @@
     "citation_accuracy": 0.9667,
     "refusal_accuracy": 0.8,
     "false_refusal_rate": 0.0333,
-    "avg_answer_keyword_coverage": 0.1833,
+    "avg_answer_keyword_coverage": 0.15,
     "avg_grounding_score": 0.9667
   },
   "results": [
@@ -23,8 +23,8 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) ST ELEVATION MYOCARDIAL INFARCTION (STEMI)",
-        "Standard Treatment Work\ufb02ow (STW) SURGICAL MANAGEMENT OF CORONARY ARTERY DISEASE"
+        "St Elevation Myocardial Infarction (STEMI)",
+        "Surgical Management of Coronary Artery Disease"
       ],
       "citation_count": 2,
       "grounding_score": 1.0
@@ -38,9 +38,7 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "December/ 2025",
-        "October/ 2019"
+        "ICMR STW - Pulmonology"
       ],
       "citation_count": 5,
       "grounding_score": 1.0
@@ -54,11 +52,10 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "October/ 2019",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of SEVERE ACUTE MALNUTRITION WITH COMPLICATIONS",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of ACUTE ENCEPHALITIS SYNDROME (AES) IN CHILDREN",
-        "Standard Treatment Work\ufb02ow (STW) ACUTE URINARY RETENTION IN MEN (AUR)"
+        "ICMR STW - Urology",
+        "Severe Acute Malnutrition with Complications",
+        "Acute Encephalitis Syndrome (AES) in Children",
+        "Acute Urinary Retention in Men (AUR)"
       ],
       "citation_count": 6,
       "grounding_score": 1.0
@@ -72,7 +69,7 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF STROKE"
+        "Image Guided Management of Stroke"
       ],
       "citation_count": 1,
       "grounding_score": 1.0
@@ -86,9 +83,7 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "October/ 2019",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "July/ 2024"
+        "ICMR STW - Psychiatry"
       ],
       "citation_count": 4,
       "grounding_score": 1.0
@@ -102,8 +97,8 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "October/ 2019",
-        "\u2022 INTRODUCTION"
+        "ICMR STW - Ent Acute Rhinosinusitis",
+        "Introduction"
       ],
       "citation_count": 5,
       "grounding_score": 1.0
@@ -117,7 +112,7 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.5,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of"
+        "ICMR STW - Ent"
       ],
       "citation_count": 3,
       "grounding_score": 1.0
@@ -131,9 +126,8 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "October/ 2019",
-        "July/ 2024",
-        "\u2022 INTRODUCTION",
+        "ICMR STW - Psychiatry",
+        "Introduction",
         "ICMR STW - Ent"
       ],
       "citation_count": 7,
@@ -148,11 +142,9 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "July/ 2020",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "October/ 2019",
-        "\u2022 INTRODUCTION",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of ACUTE ENCEPHALITIS SYNDROME (AES) IN CHILDREN"
+        "ICMR STW - Gastroenterology",
+        "Introduction",
+        "Acute Encephalitis Syndrome (AES) in Children"
       ],
       "citation_count": 6,
       "grounding_score": 1.0
@@ -166,9 +158,9 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of SEVERE ACUTE MALNUTRITION WITH COMPLICATIONS",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "Standard Treatment Work\ufb02ow (STW) Guidelines for DRUG SENSITIVE-TB TREATMENT AS PER NTEP"
+        "Severe Acute Malnutrition with Complications",
+        "ICMR STW - Paediatrics",
+        "Guidelines for DRUG SENSITIVE-TB TREATMENT AS PER NTEP"
       ],
       "citation_count": 5,
       "grounding_score": 1.0
@@ -194,10 +186,9 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "October/ 2019",
-        "\u2022 INTRODUCTION",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of SEVERE ACUTE MALNUTRITION WITH COMPLICATIONS"
+        "ICMR STW - Paediatrics",
+        "Introduction",
+        "Severe Acute Malnutrition with Complications"
       ],
       "citation_count": 4,
       "grounding_score": 1.0
@@ -211,11 +202,9 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) CRITICAL HEART DISEASE IN THE NEWBORN",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "\u2022 INTRODUCTION",
-        "July/ 2020",
-        "July/ 2024"
+        "Critical Heart Disease in the Newborn",
+        "ICMR STW - Neonatology",
+        "Introduction"
       ],
       "citation_count": 6,
       "grounding_score": 1.0
@@ -231,8 +220,8 @@
       "matched_guidelines": [
         "Paediatric Tuberculosis",
         "ICMR STW - Paediatric Tuberculosis",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "PAEDIATRICS TB EXPERT GROUP"
+        "ICMR STW - Pulmonology",
+        "Paediatrics Tb Expert Group"
       ],
       "citation_count": 5,
       "grounding_score": 1.0
@@ -246,11 +235,11 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "Standard Treatment Work\ufb02ow (STW) ACUTE GASTROINTESTINAL BLEED IN ADULTS - PART A",
+        "ICMR STW - Gastroenterology",
+        "Acute Gastrointestinal Bleed in Adults - Part a",
         "ICMR STW - Paediatric Tuberculosis",
         "Paediatric Tuberculosis",
-        "Standard Treatment Work\ufb02ow (STW) ACUTE GASTROINTESTINAL BLEED IN ADULTS - PART B"
+        "Acute Gastrointestinal Bleed in Adults - Part B"
       ],
       "citation_count": 6,
       "grounding_score": 1.0
@@ -264,11 +253,8 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "October/ 2019",
-        "Standard Treatment Work\ufb02ow (STW) ACUTE URINARY RETENTION IN MEN (AUR)",
-        "July/ 2026",
-        "July/ 2020",
-        "July/ 2022"
+        "ICMR STW - Endocrinology",
+        "Acute Urinary Retention in Men (AUR)"
       ],
       "citation_count": 7,
       "grounding_score": 1.0
@@ -280,12 +266,11 @@
       "actual_refusal": false,
       "guideline_hit": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.5,
+      "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) ACUTE URINARY RETENTION IN MEN (AUR)",
-        "July/ 2026",
-        "July/ 2020",
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF VAGINAL BLEEDING"
+        "Acute Urinary Retention in Men (AUR)",
+        "ICMR STW - Neonatology",
+        "Image Guided Management of Vaginal Bleeding"
       ],
       "citation_count": 8,
       "grounding_score": 1.0
@@ -299,10 +284,9 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "PSYCHIATRY",
         "ICMR STW - Psychiatry",
-        "\u2022 INTRODUCTION"
+        "Psychiatry",
+        "Introduction"
       ],
       "citation_count": 4,
       "grounding_score": 1.0
@@ -316,11 +300,8 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "October/ 2019",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "\u2022 INTRODUCTION",
-        "July/ 2022",
-        "July/ 2024"
+        "ICMR STW - Psychiatry",
+        "Introduction"
       ],
       "citation_count": 6,
       "grounding_score": 1.0
@@ -334,9 +315,8 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "October/ 2019",
-        "\u2022 INTRODUCTION"
+        "ICMR STW - Neurology",
+        "Introduction"
       ],
       "citation_count": 4,
       "grounding_score": 1.0
@@ -350,7 +330,7 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF VAGINAL BLEEDING"
+        "Image Guided Management of Vaginal Bleeding"
       ],
       "citation_count": 1,
       "grounding_score": 1.0
@@ -362,10 +342,10 @@
       "actual_refusal": false,
       "guideline_hit": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.5,
       "matched_guidelines": [
-        "July/ 2022",
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF OBSTRUCTIVE JAUNDICE"
+        "ICMR STW - General Surgery",
+        "Image Guided Management of Obstructive Jaundice"
       ],
       "citation_count": 4,
       "grounding_score": 1.0
@@ -379,9 +359,7 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "July/ 2020",
-        "July/ 2022",
-        "Standard Treatment Work\ufb02ow O\u00a7\u0081vU j\u0081W-\u00a7 jUt US O-tU\u0001 \u0633 jjU\u0634"
+        "ICMR STW - Dermatology"
       ],
       "citation_count": 8,
       "grounding_score": 1.0
@@ -393,13 +371,10 @@
       "actual_refusal": false,
       "guideline_hit": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.5,
+      "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow O\u00a7\u0081vU j\u0081W-\u00a7 jUt US O-tU\u0001 \u0633 jjU\u0634",
-        "July/ 2020",
-        "Standard Treatment Work\ufb02ow (STW) ACUTE GASTROINTESTINAL BLEED IN ADULTS - PART B",
-        "May/2026",
-        "July/ 2024"
+        "ICMR STW - Cardiology",
+        "Acute Gastrointestinal Bleed in Adults - Part B"
       ],
       "citation_count": 6,
       "grounding_score": 1.0
@@ -411,12 +386,10 @@
       "actual_refusal": false,
       "guideline_hit": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.5,
+      "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "October/ 2019",
-        "July/ 2020",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF HAEMOPTYSIS"
+        "ICMR STW - Image Guided Management Of Haemoptysis",
+        "Image Guided Management of Haemoptysis"
       ],
       "citation_count": 7,
       "grounding_score": 1.0
@@ -430,10 +403,9 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.5,
       "matched_guidelines": [
-        "NEUROLOGY",
+        "Neurology",
         "ICMR STW - Neurology",
-        "\u2022 INTRODUCTION",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of"
+        "Introduction"
       ],
       "citation_count": 4,
       "grounding_score": 1.0
@@ -445,10 +417,10 @@
       "actual_refusal": false,
       "guideline_hit": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF HAEMOPTYSIS",
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF VAGINAL BLEEDING"
+        "Image Guided Management of Haemoptysis",
+        "Image Guided Management of Vaginal Bleeding"
       ],
       "citation_count": 3,
       "grounding_score": 1.0
@@ -460,10 +432,10 @@
       "actual_refusal": false,
       "guideline_hit": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "July/ 2022",
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF OBSTRUCTIVE JAUNDICE"
+        "ICMR STW - Image Guided Management Of Obstructive Jaundice",
+        "Image Guided Management of Obstructive Jaundice"
       ],
       "citation_count": 2,
       "grounding_score": 1.0
@@ -477,7 +449,7 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.75,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of ACUTE ENCEPHALITIS SYNDROME (AES) IN CHILDREN"
+        "Acute Encephalitis Syndrome (AES) in Children"
       ],
       "citation_count": 1,
       "grounding_score": 1.0
@@ -491,11 +463,9 @@
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.25,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) ACUTE URINARY RETENTION IN MEN (AUR)",
-        "November/ 2025",
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF OBSTRUCTIVE JAUNDICE",
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "October/ 2019"
+        "Acute Urinary Retention in Men (AUR)",
+        "ICMR STW - Urology",
+        "Image Guided Management of Obstructive Jaundice"
       ],
       "citation_count": 6,
       "grounding_score": 1.0
@@ -521,11 +491,8 @@
       "citation_valid": false,
       "answer_keyword_hit_rate": 0.0,
       "matched_guidelines": [
-        "Standard Treatment Work\ufb02ow (STW) for the Management of",
-        "July/ 2024",
-        "Standard Treatment Work\ufb02ow (STW) IMAGE GUIDED MANAGEMENT OF OBSTRUCTIVE JAUNDICE",
-        "October/ 2019",
-        "July/ 2022"
+        "ICMR STW - Pediatric Cardiology",
+        "Image Guided Management of Obstructive Jaundice"
       ],
       "citation_count": 7,
       "grounding_score": 1.0

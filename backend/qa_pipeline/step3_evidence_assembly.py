@@ -16,6 +16,7 @@ class AssembledEvidence:
     citations: list[Citation] = field(default_factory=list)
     graph_paths: list[GraphEdgeView] = field(default_factory=list)
     facts_by_category: dict[str, list[str]] = field(default_factory=dict)
+    structured_facts: dict[str, list[dict]] = field(default_factory=dict)
     top_score: float = 0.0
 
 
@@ -93,6 +94,7 @@ def assemble_evidence(
     citations_map: dict[tuple[str, str, int], Citation] = {}
     graph_paths: list[GraphEdgeView] = []
     facts_by_category: dict[str, list[str]] = defaultdict(list)
+    structured_facts: dict[str, list[dict]] = defaultdict(list)
 
     for n in seed_nodes:
         gname = n.get("guideline_name", "")
@@ -144,12 +146,19 @@ def assemble_evidence(
         fact_line = f"{e['target']} [{gname}, p. {page}]"
         if fact_line not in facts_by_category[rel_type]:
             facts_by_category[rel_type].append(fact_line)
+            structured_facts[rel_type].append(
+                {
+                    "text": e["target"],
+                    "citation_key": ckey,
+                }
+            )
 
     return AssembledEvidence(
         sufficient=True,
         matched_guidelines=matched_guidelines[:5],
-        citations=list(citations_map.values())[:8],
+        citations=list(citations_map.values()),
         graph_paths=graph_paths[:30],
         facts_by_category=dict(facts_by_category),
+        structured_facts=dict(structured_facts),
         top_score=top_score,
     )

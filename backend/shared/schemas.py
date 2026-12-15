@@ -127,6 +127,16 @@ class GraphEdgeView(BaseModel):
     page: int
 
 
+class AnswerItem(BaseModel):
+    text: str
+    citation_ids: list[int] = Field(default_factory=list)  # 1-based indices into citations
+
+
+class AnswerSection(BaseModel):
+    title: str
+    items: list[AnswerItem] = Field(default_factory=list)
+
+
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=1000)
     top_k: int = Field(default=8, ge=1, le=25)
@@ -135,6 +145,10 @@ class AskRequest(BaseModel):
 class AskResponse(BaseModel):
     question: str
     answer: str
+    summary: str = ""
+    primary_guideline: str = ""
+    primary_source_document: str = ""
+    sections: list[AnswerSection] = Field(default_factory=list)
     refused: bool
     refusal_reason: str = ""
     identified_entities: list[str] = Field(default_factory=list)

@@ -3,6 +3,15 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.1.0] - 2026-12-16
+### Added
+- Redesigned multi-section clinical chatbot UI (`frontend/src/components/`, `frontend/src/sections/`, `frontend/src/api.js`, `frontend/src/icons.jsx`) with sidebar navigation separating four focused sections:
+  - **Assistant**: Conversational chatbot interface with structured clinical answer sections, clickable inline citation numbers `[1]`, interactive source cards linking to official ICMR PDF pages (`#page=N`), collapsible graph-path disclosure, and safe refusal alerts.
+  - **Knowledge Graph**: Versioned snapshot inspector (`KG v1.0`) displaying node/relationship totals, horizontal type distributions, validation state, and SHA-256 checksummed source PDFs.
+  - **Evaluation**: Independent 35-question evaluation dashboard with retrieval, citation, refusal, and false-refusal metrics plus filterable per-question pass/fail table.
+  - **Pipelines**: Decoupled pipeline status view for Ingestion, Q&A / GraphRAG, and Evaluation.
+- Structured answer schema (`AnswerSection`, `AnswerItem` in `backend/shared/schemas.py`), fragment/legend filtering and clean guideline title formatting (`backend/shared/text_utils.py`), and bullet-level citation provenance validation (`backend/qa_pipeline/step4_answer_generation.py`, `step5_citation_validation.py`).
+
 ## [1.0.3] - 2026-12-16
 ### Changed
 - Rebuilt `frontend/src/App.jsx` & `App.css` with a cleaner, focused layout: shows current KG version (`KG v1.0`), node/edge counts, live 3-pipeline status (`Ingestion`, `Q&A Serving`, `Evaluation`), evaluation score cards, formatted answers without raw markdown syntax, concise citations, and traversed graph paths.

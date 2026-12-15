@@ -141,6 +141,78 @@ def make_stable_id(prefix: str, *parts: str) -> str:
     return f"{prefix}_{digest}"
 
 
+_STW_PREFIX_RE = re.compile(
+    r"^\s*standard\s+treatment\s+work(?:\ufb02|fl)ow\s*(?:\(stw\))?\s*(?:for\s+(?:the\s+)?management\s+of)?\s*",
+    re.I,
+)
+_DATE_LIKE_RE = re.compile(
+    r"^(january|february|march|april|may|june|july|august|september|october|november|december)\s*/?\s*\d{4}$",
+    re.I,
+)
+
+
+def clean_guideline_name(name: str, source_document: str = "") -> str:
+    """Produce a human-readable guideline title for display (provenance fields remain untouched)."""
+    raw = normalize_whitespace((name or "").replace("\ufb02", "fl"))
+    cleaned = _STW_PREFIX_RE.sub("", raw).strip(" -:\u2022")
+    fallback = normalize_whitespace(source_document or raw)
+    if not cleaned or _DATE_LIKE_RE.match(cleaned) or len(cleaned) < 4 or cleaned.startswith("\u2022"):
+        return fallback
+    # Reject garbled OCR titles (low ratio of ASCII letters)
+    letters = sum(1 for ch in cleaned if ch.isascii() and ch.isalpha())
+    if letters / max(1, len(cleaned)) < 0.6:
+        return fallback
+    if cleaned.isupper():
+        cleaned = _smart_title(cleaned)
+    return cleaned
+
+
+_SMALL_WORDS = {"of", "in", "with", "and", "the", "for", "to", "a", "an", "or", "on", "at", "by"}
+
+
+def _smart_title(text: str) -> str:
+    out = []
+    for i, tok in enumerate(text.split()):
+        if tok.startswith("(") and tok.endswith(")"):
+            out.append(tok)  # keep acronyms like (STEMI)
+        elif i > 0 and tok.lower() in _SMALL_WORDS:
+            out.append(tok.lower())
+        else:
+            out.append(tok[:1].upper() + tok[1:].lower())
+    return " ".join(out)
+
+
+_FRAGMENT_END_RE = re.compile(r"\b(or|of|and|the|to|with|in|for|a|an|by|on|at|from|than|if)$", re.I)
+_REFERENCE_RE = re.compile(r"\bet al\b|\bdoi\b|https?://|\beds\)|\bguidelines? for the management\b|\bjournal\b", re.I)
+
+
+def is_display_fragment(text: str) -> bool:
+    """Detect broken/unhelpful fragments that should not be shown as answer bullets."""
+    s = normalize_whitespace(text)
+    if len(s) < 6 or is_filler_or_empty(s):
+        return True
+    if s.count("(") != s.count(")"):
+        return True
+    if _FRAGMENT_END_RE.search(s.rstrip(" .,;:-")):
+        return True
+    if _REFERENCE_RE.search(s):
+        return True
+    if _DATE_LIKE_RE.match(s):
+        return True
+    if s.count(":") >= 2:  # abbreviation legends e.g. "HFrEF: ...; STEMI: ..."
+        return True
+    if "|" in s:  # flattened table header rows
+        return True
+    if re.search(r"\b(19|20)\d{2}\b.*\d+\s*-\s*\d+", s) or re.search(r"\bheart j\b|\blancet\b|\bjama\b", s, re.I):
+        return True
+    words = s.split()
+    if len(words) < 2:
+        return True
+    if s[0].islower() and len(words) < 4:  # continuation fragments e.g. "in last 6 months"
+        return True
+    return False
+
+
 def expand_clinical_terms(text: str) -> list[str]:
     """Return original tokens/phrases plus expanded clinical synonyms/abbreviations."""
     norm = canonicalize_entity_name(text)
