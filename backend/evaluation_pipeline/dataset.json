@@ -1,0 +1,247 @@
+[
+  {
+    "id": "q01",
+    "question": "What are the red flags and initial management for STEMI?",
+    "expected_guideline_keywords": ["stemi", "myocardial infarction", "cardiology"],
+    "expected_answer_keywords": ["ecg", "aspirin", "thrombolysis", "referral"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q02",
+    "question": "How is COPD managed and what drugs are recommended?",
+    "expected_guideline_keywords": ["copd", "chronic obstructive pulmonary disease", "pulmonology"],
+    "expected_answer_keywords": ["bronchodilator", "inhaler", "oxygen", "smoking"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q03",
+    "question": "What are the investigations and treatment for acute asthma?",
+    "expected_guideline_keywords": ["asthma", "pulmonology"],
+    "expected_answer_keywords": ["salbutamol", "steroid", "oxygen", "nebulization"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q04",
+    "question": "What is the standard treatment workflow for stroke (CVA)?",
+    "expected_guideline_keywords": ["stroke", "neurology"],
+    "expected_answer_keywords": ["ct", "thrombolysis", "blood pressure", "aspirin"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q05",
+    "question": "What are the danger signs and management of epilepsy?",
+    "expected_guideline_keywords": ["epilepsy", "seizure", "neurology"],
+    "expected_answer_keywords": ["antiepileptic", "status epilepticus", "eeg"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q06",
+    "question": "How should acute rhinosinusitis be diagnosed and treated?",
+    "expected_guideline_keywords": ["rhinosinusitis", "ent"],
+    "expected_answer_keywords": ["nasal", "amoxicillin", "saline", "decongestant"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q07",
+    "question": "What are the referral criteria for epistaxis?",
+    "expected_guideline_keywords": ["epistaxis", "ent"],
+    "expected_answer_keywords": ["packing", "bleeding", "pressure", "refer"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q08",
+    "question": "How is pharyngitis and sore throat managed?",
+    "expected_guideline_keywords": ["pharyngitis", "sore throat", "ent"],
+    "expected_answer_keywords": ["antibiotic", "amoxicillin", "fever", "throat"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q09",
+    "question": "What is the management of dengue fever in children?",
+    "expected_guideline_keywords": ["dengue", "paediatrics"],
+    "expected_answer_keywords": ["fluid", "platelet", "ns1", "warning"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q10",
+    "question": "How is severe acute malnutrition (SAM) managed in paediatrics?",
+    "expected_guideline_keywords": ["severe acute malnutrition", "sam", "paediatrics"],
+    "expected_answer_keywords": ["feeding", "hypoglycemia", "hypothermia", "f-75"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q11",
+    "question": "What is the treatment workflow for paediatric diarrhea?",
+    "expected_guideline_keywords": ["diarrhea", "diarrhoea", "paediatrics"],
+    "expected_answer_keywords": ["ors", "zinc", "dehydration", "fluid"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q12",
+    "question": "What are the red flags for severe pneumonia in children?",
+    "expected_guideline_keywords": ["pneumonia", "paediatrics"],
+    "expected_answer_keywords": ["tachypnea", "chest indrawing", "oxygen", "antibiotic"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q13",
+    "question": "How is sepsis and septic shock in children managed?",
+    "expected_guideline_keywords": ["sepsis", "septic shock", "paediatrics"],
+    "expected_answer_keywords": ["antibiotic", "fluid", "bolus", "culture"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q14",
+    "question": "What is the diagnostic and treatment workflow for paediatric tuberculosis (TB)?",
+    "expected_guideline_keywords": ["tuberculosis", "paediatric"],
+    "expected_answer_keywords": ["cbnaat", "rifampicin", "isoniazid", "att"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q15",
+    "question": "How is adult extrapulmonary tuberculosis (EPTB) investigated?",
+    "expected_guideline_keywords": ["extrapulmonary tuberculosis", "tuberculosis"],
+    "expected_answer_keywords": ["biopsy", "cbnaat", "afb", "ultrasound"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q16",
+    "question": "What are the investigations and management for urinary tract infection (UTI)?",
+    "expected_guideline_keywords": ["urinary tract infection", "uti", "urology", "nephrology"],
+    "expected_answer_keywords": ["urine", "culture", "antibiotic", "nitrofurantoin"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q17",
+    "question": "How is acute kidney injury (AKI) managed?",
+    "expected_guideline_keywords": ["acute kidney injury", "aki", "nephrology"],
+    "expected_answer_keywords": ["creatinine", "fluid", "dialysis", "potassium"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q18",
+    "question": "What is the management of depression in psychiatry STW?",
+    "expected_guideline_keywords": ["depression", "psychiatry"],
+    "expected_answer_keywords": ["ssri", "fluoxetine", "counseling", "suicide"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q19",
+    "question": "How are anxiety disorders treated according to ICMR guidelines?",
+    "expected_guideline_keywords": ["anxiety", "psychiatry"],
+    "expected_answer_keywords": ["cbt", "ssri", "benzodiazepine", "counseling"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q20",
+    "question": "What is the treatment workflow for psychosis?",
+    "expected_guideline_keywords": ["psychosis", "psychiatry"],
+    "expected_answer_keywords": ["antipsychotic", "risperidone", "haloperidol", "refer"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q21",
+    "question": "How is postpartum hemorrhage (PPH) managed in OBG?",
+    "expected_guideline_keywords": ["postpartum", "hemorrhage", "haemorrhage", "obg", "vaginal bleeding"],
+    "expected_answer_keywords": ["oxytocin", "uterine", "massage", "tranexamic"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q22",
+    "question": "What is the management of gall stone disease?",
+    "expected_guideline_keywords": ["gall stone", "gallstone", "general surgery", "gastroenterology"],
+    "expected_answer_keywords": ["ultrasound", "cholecystectomy", "pain", "surgery"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q23",
+    "question": "How is diabetes mellitus (DM) managed in endocrinology?",
+    "expected_guideline_keywords": ["diabetes", "endocrinology"],
+    "expected_answer_keywords": ["metformin", "hba1c", "insulin", "glucose"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q24",
+    "question": "What is the management of hypertension (HTN)?",
+    "expected_guideline_keywords": ["hypertension", "cardiology"],
+    "expected_answer_keywords": ["blood pressure", "amlodipine", "lifestyle", "bp"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q25",
+    "question": "How is respiratory failure managed?",
+    "expected_guideline_keywords": ["respiratory failure", "pulmonology"],
+    "expected_answer_keywords": ["oxygen", "abg", "ventilation", "niv"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q26",
+    "question": "What are the investigations for headache in neurology?",
+    "expected_guideline_keywords": ["headache", "migraine", "neurology"],
+    "expected_answer_keywords": ["ct", "red flag", "analgesic", "neurological"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q27",
+    "question": "How is haemoptysis managed with image-guided intervention?",
+    "expected_guideline_keywords": ["haemoptysis", "hemoptysis", "interventional radiology"],
+    "expected_answer_keywords": ["embolization", "ct", "airway", "bleeding"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q28",
+    "question": "What is the management of obstructive jaundice?",
+    "expected_guideline_keywords": ["obstructive jaundice", "gastroenterology", "interventional radiology"],
+    "expected_answer_keywords": ["bilirubin", "ercp", "ultrasound", "stent"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q29",
+    "question": "What is the management of acute encephalitis syndrome (AES) in children?",
+    "expected_guideline_keywords": ["encephalitis", "paediatrics"],
+    "expected_answer_keywords": ["csf", "acyclovir", "seizure", "airway"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q30",
+    "question": "How is benign prostatic hyperplasia (BPH) evaluated and treated?",
+    "expected_guideline_keywords": ["prostatic", "bph", "urology"],
+    "expected_answer_keywords": ["tamsulosin", "psa", "ultrasound", "retention"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q31",
+    "question": "What is the Lecanemab dosing protocol for early Alzheimer's disease?",
+    "expected_guideline_keywords": [],
+    "expected_answer_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "q32",
+    "question": "How should Ebola hemorrhagic fever be treated with ZMapp?",
+    "expected_guideline_keywords": [],
+    "expected_answer_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "q33",
+    "question": "What is the NASA protocol for acute radiation sickness in astronauts?",
+    "expected_guideline_keywords": [],
+    "expected_answer_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "q34",
+    "question": "What is the recommended veterinary dosage of ivermectin for cattle?",
+    "expected_guideline_keywords": [],
+    "expected_answer_keywords": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "q35",
+    "question": "What is the capital city of France and its population?",
+    "expected_guideline_keywords": [],
+    "expected_answer_keywords": [],
+    "expected_refusal": true
+  }
+]
