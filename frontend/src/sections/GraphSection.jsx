@@ -53,6 +53,10 @@ export default function GraphSection() {
               </div>
             </div>
 
+            <p className="muted small">
+              Built {formatDate(manifest.created_at)} · snapshot checksum {manifest.snapshot_checksum.slice(0, 12)}
+            </p>
+
             <div className="two-col">
               <div className="card">
                 <h3>Nodes by type</h3>
@@ -62,30 +66,6 @@ export default function GraphSection() {
                 <h3>Relationships by type</h3>
                 <BarList data={manifest.relationship_counts_by_type} />
               </div>
-            </div>
-
-            <div className="card">
-              <div className="card-head">
-                <h3>Source documents</h3>
-                <span className="muted small">
-                  Built {formatDate(manifest.created_at)} · checksum {manifest.snapshot_checksum.slice(0, 12)}
-                </span>
-              </div>
-              <table className="table">
-                <thead>
-                  <tr><th>Document</th><th>Pages</th><th>SHA-256</th><th /></tr>
-                </thead>
-                <tbody>
-                  {manifest.source_documents.map((d) => (
-                    <tr key={d.doc_id}>
-                      <td>{d.title.replace("ICMR STW - ", "")}</td>
-                      <td>{d.page_count}</td>
-                      <td className="mono">{d.sha256.slice(0, 12)}</td>
-                      <td className="right"><a href={d.source_url} target="_blank" rel="noreferrer">Open</a></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
           </>
         )}

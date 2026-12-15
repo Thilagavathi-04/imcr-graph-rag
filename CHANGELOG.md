@@ -3,6 +3,10 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.1.2] - 2026-12-16
+### Changed
+- Removed the Source documents table from `frontend/src/sections/GraphSection.jsx` to keep the Knowledge Graph section concise and focused on snapshot stats and node/relationship distributions.
+
 ## [1.1.1] - 2026-12-16
 ### Added
 - Tracked `frontend/package.json`, `package-lock.json`, `vite.config.js`, `eslint.config.js`, and `public/` assets in Git for clean-machine frontend setup.
