@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from pathlib import Path
+import pytest
+
 from evaluation_pipeline.metrics import evaluate_single
 from ingestion_pipeline.step5_resolution import resolve_and_deduplicate
-from ingestion_pipeline.step6_validation_and_load import validate_graph
+from ingestion_pipeline.step6_validation_and_load import export_versioned_snapshot, validate_graph
 from qa_pipeline.step1_question_understanding import understand_question
 from shared.schemas import EntityLabel, GraphNode, GraphRelationship, RelationshipType
 from shared.text_utils import (
@@ -14,8 +17,10 @@ from shared.text_utils import (
     is_date_or_front_matter_title,
     is_display_fragment,
     is_filler_or_empty,
+    is_front_matter_page,
     is_garbled_text,
 )
+from shared.versioning import next_kg_version, normalize_version_tag, parse_version
 
 
 def test_filler_date_garbled_and_bibliography_filtering():
@@ -136,3 +141,83 @@ def test_question_understanding_and_honest_metrics():
     res = evaluate_single(item, wrong_page_resp)
     assert not res.guideline_hit
     assert not res.cited_page_relevant
+
+
+def test_cross_label_deduplication_and_admin_bio_filtering():
+    assert is_filler_or_empty("Mansukh Mandaviya Union Minister of Health & Family Welfare")
+    assert is_filler_or_empty("Reeta Rasaily, Scientist G, ICMR, New Delhi")
+    assert is_filler_or_empty("Essential Tests")
+    assert is_front_matter_page(
+        "V Mohan Director, MDRF, Chennai\n"
+        "R S Dhaliwal Head, Division of Non Communicable Diseases, ICMR Hqrs., New Delhi\n"
+        "Nikhil Tandon Prof. & Head, Department of Endocrinology, AIIMS, New Delhi\n"
+        "Concept and Compilation"
+    )
+
+    # Same canonical_name across Procedure, RedFlag, and ClinicalRule must merge into highest-priority label (Procedure)
+    p_node = GraphNode(
+        node_id="proc_hyst",
+        label=EntityLabel.PROCEDURE,
+        name="Hysterectomy",
+        canonical_name="hysterectomy",
+        guideline_name="Heavy Menstrual Bleeding",
+        source_document="ICMR STW - Obstetrics & Gynaecology",
+        source_page=5,
+        source_url="https://www.icmr.gov.in/example.pdf",
+    )
+    rf_node = GraphNode(
+        node_id="rf_hyst",
+        label=EntityLabel.RED_FLAG,
+        name="Hysterectomy",
+        canonical_name="hysterectomy",
+        guideline_name="Heavy Menstrual Bleeding",
+        source_document="ICMR STW - Obstetrics & Gynaecology",
+        source_page=5,
+        source_url="https://www.icmr.gov.in/example.pdf",
+    )
+    cr_node = GraphNode(
+        node_id="cr_hyst",
+        label=EntityLabel.CLINICAL_RULE,
+        name="Hysterectomy",
+        canonical_name="hysterectomy",
+        guideline_name="Uterine Fibroids",
+        source_document="ICMR STW - Obstetrics & Gynaecology",
+        source_page=7,
+        source_url="https://www.icmr.gov.in/example.pdf",
+    )
+    cond = GraphNode(
+        node_id="cond_hmb",
+        label=EntityLabel.CONDITION,
+        name="Heavy Menstrual Bleeding",
+        canonical_name="heavy menstrual bleeding",
+        guideline_name="Heavy Menstrual Bleeding",
+        source_document="ICMR STW - Obstetrics & Gynaecology",
+        source_page=5,
+        source_url="https://www.icmr.gov.in/example.pdf",
+    )
+    rel = GraphRelationship(
+        rel_id="r_cr",
+        source_id="cond_hmb",
+        target_id="cr_hyst",
+        rel_type=RelationshipType.REQUIRES_PROCEDURE,
+        guideline_name="Heavy Menstrual Bleeding",
+        source_document="ICMR STW - Obstetrics & Gynaecology",
+        source_page=5,
+        source_url="https://www.icmr.gov.in/example.pdf",
+    )
+    nodes, rels = resolve_and_deduplicate([p_node, rf_node, cr_node, cond], [rel])
+    assert len(nodes) == 2
+    survivor = next(n for n in nodes if n.canonical_name == "hysterectomy")
+    assert survivor.label == EntityLabel.PROCEDURE
+    assert rels[0].target_id == "proc_hyst"
+    valid, errors = validate_graph(nodes, rels)
+    assert valid, errors
+
+
+def test_versioning_and_immutable_snapshot_protection():
+    assert normalize_version_tag("1.1") == "v1.1"
+    assert parse_version("v1.1") > parse_version("v1.0")
+    assert parse_version(next_kg_version("minor")) > parse_version("v1.0")
+    # Existing v1.0 snapshot cannot be overwritten without overwrite=True
+    with pytest.raises(FileExistsError):
+        export_versioned_snapshot([], [], [], kg_version="v1.0", overwrite=False)

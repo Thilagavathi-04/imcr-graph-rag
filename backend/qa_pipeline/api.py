@@ -5,13 +5,20 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 from shared.config import settings
 from shared.neo4j_client import Neo4jClient
 from shared.schemas import AskRequest, AskResponse
+from shared.snapshot_loader import load_snapshot_to_neo4j
+from shared.versioning import get_active_kg_version, list_kg_versions, normalize_version_tag
 from qa_pipeline.service import answer_question
 
 _neo4j_client: Neo4jClient | None = None
+
+
+class SwitchVersionRequest(BaseModel):
+    kg_version: str
 
 
 @asynccontextmanager
@@ -29,7 +36,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="ICMR Clinical Knowledge Graph Q&A API",
-    version="1.0.0",
+    version="1.3.0",
     description="GraphRAG Q&A serving pipeline over official ICMR Standard Treatment Workflows.",
     lifespan=lifespan,
 )
@@ -51,7 +58,7 @@ def health():
             neo_ok = _neo4j_client.verify_connectivity()
         except Exception:
             neo_ok = False
-    return {"status": "ok", "neo4j_connected": neo_ok, "kg_version": settings.kg_version}
+    return {"status": "ok", "neo4j_connected": neo_ok, "kg_version": get_active_kg_version()}
 
 
 @app.post("/ask", response_model=AskResponse)
@@ -65,7 +72,9 @@ def ask(req: AskRequest):
 def graph_stats():
     if _neo4j_client is None:
         raise HTTPException(status_code=503, detail="Neo4j client not initialized")
-    return _neo4j_client.get_counts_by_type()
+    stats = _neo4j_client.get_counts_by_type()
+    stats["kg_version"] = get_active_kg_version()
+    return stats
 
 
 @app.get("/guidelines")
@@ -88,23 +97,57 @@ def list_guidelines(limit: int = 100):
     return {"count": len(rows), "guidelines": rows}
 
 
+@app.get("/kg/versions")
+def kg_versions():
+    return {
+        "active_version": get_active_kg_version(),
+        "versions": list_kg_versions(),
+    }
+
+
+@app.post("/kg/switch")
+def kg_switch(req: SwitchVersionRequest):
+    try:
+        target = normalize_version_tag(req.kg_version)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    manifest_path = settings.snapshots_dir / f"kg_{target}" / "build_manifest.json"
+    if not manifest_path.exists():
+        raise HTTPException(status_code=404, detail=f"Snapshot not found for version {target}")
+
+    try:
+        result = load_snapshot_to_neo4j(kg_version=target, clear_existing=True)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to switch Neo4j to {target}: {exc}")
+
+    return {
+        "switched_to": result["kg_version"],
+        "elapsed_seconds": result["elapsed_seconds"],
+        "total_nodes": result["total_nodes"],
+        "total_relationships": result["total_relationships"],
+    }
+
+
 @app.get("/kg/manifest")
-def kg_manifest():
-    m_path = settings.snapshots_dir / f"kg_{settings.kg_version}" / "build_manifest.json"
+def kg_manifest(version: str | None = None):
+    ver = normalize_version_tag(version) if version else get_active_kg_version()
+    m_path = settings.snapshots_dir / f"kg_{ver}" / "build_manifest.json"
     if not m_path.exists():
-        raise HTTPException(status_code=404, detail=f"Manifest not found for {settings.kg_version}")
+        raise HTTPException(status_code=404, detail=f"Manifest not found for {ver}")
     return json.loads(m_path.read_text(encoding="utf-8"))
 
 
 @app.get("/eval/report")
-def eval_report():
-    r_path = settings.reports_dir / f"eval_report_{settings.kg_version}.json"
+def eval_report(version: str | None = None):
+    ver = normalize_version_tag(version) if version else get_active_kg_version()
+    r_path = settings.reports_dir / f"eval_report_{ver}.json"
     if not r_path.exists():
-        return {"available": False, "kg_version": settings.kg_version}
+        return {"available": False, "kg_version": ver}
     data = json.loads(r_path.read_text(encoding="utf-8"))
     return {
         "available": True,
-        "kg_version": data.get("kg_version", settings.kg_version),
+        "kg_version": data.get("kg_version", ver),
         "evaluated_at": data.get("evaluated_at"),
         "summary": data.get("summary", {}),
         "results": data.get("results", []),
@@ -120,14 +163,15 @@ def pipelines_status():
         except Exception:
             neo_ok = False
 
-    m_path = settings.snapshots_dir / f"kg_{settings.kg_version}" / "build_manifest.json"
+    ver = get_active_kg_version()
+    m_path = settings.snapshots_dir / f"kg_{ver}" / "build_manifest.json"
     manifest = json.loads(m_path.read_text(encoding="utf-8")) if m_path.exists() else None
 
-    r_path = settings.reports_dir / f"eval_report_{settings.kg_version}.json"
+    r_path = settings.reports_dir / f"eval_report_{ver}.json"
     eval_data = json.loads(r_path.read_text(encoding="utf-8")) if r_path.exists() else None
 
     return {
-        "kg_version": settings.kg_version,
+        "kg_version": ver,
         "ingestion": {
             "status": "validated" if manifest and manifest.get("validation_passed") else "not_run",
             "created_at": manifest.get("created_at") if manifest else None,

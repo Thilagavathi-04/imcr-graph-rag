@@ -9,18 +9,35 @@ from pathlib import Path
 import httpx
 
 from shared.config import settings
+from shared.versioning import get_active_kg_version, normalize_version_tag
 from evaluation_pipeline.metrics import aggregate_metrics, evaluate_single
+
+
+def _detect_api_kg_version(client: httpx.Client, explicit_version: str | None) -> str:
+    if explicit_version:
+        return normalize_version_tag(explicit_version)
+    try:
+        health = client.get("/health")
+        if health.status_code == 200:
+            v = health.json().get("kg_version")
+            if v:
+                return normalize_version_tag(v)
+    except Exception:
+        pass
+    return get_active_kg_version()
 
 
 def run_evaluation(
     base_url: str = "http://localhost:8000",
     dataset_path: Path | None = None,
+    kg_version: str | None = None,
 ) -> dict:
     ds_path = dataset_path or (Path(__file__).parent / "dataset.json")
     questions = json.loads(ds_path.read_text(encoding="utf-8"))
 
     results = []
     with httpx.Client(base_url=base_url, timeout=30.0) as client:
+        active_ver = _detect_api_kg_version(client, kg_version)
         for item in questions:
             resp = client.post("/ask", json={"question": item["question"], "top_k": 8})
             resp.raise_for_status()
@@ -29,7 +46,7 @@ def run_evaluation(
 
     summary = aggregate_metrics(results)
     report = {
-        "kg_version": settings.kg_version,
+        "kg_version": active_ver,
         "evaluated_at": datetime.now(timezone.utc).isoformat(),
         "api_base_url": base_url,
         "summary": summary,
@@ -37,12 +54,12 @@ def run_evaluation(
     }
 
     settings.reports_dir.mkdir(parents=True, exist_ok=True)
-    json_out = settings.reports_dir / f"eval_report_{settings.kg_version}.json"
-    md_out = settings.reports_dir / f"eval_report_{settings.kg_version}.md"
+    json_out = settings.reports_dir / f"eval_report_{active_ver}.json"
+    md_out = settings.reports_dir / f"eval_report_{active_ver}.md"
     json_out.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     md_lines = [
-        f"# ICMR Knowledge Graph Q&A Evaluation Report ({settings.kg_version})",
+        f"# ICMR Knowledge Graph Q&A Evaluation Report ({active_ver})",
         "",
         f"- **Evaluated At:** {report['evaluated_at']}",
         f"- **Total Questions:** {summary['total_questions']} ({summary['answerable_questions']} answerable, {summary['unanswerable_questions']} out-of-scope)",
@@ -66,7 +83,7 @@ def run_evaluation(
         )
     md_out.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
-    print(f"[Evaluation] Summary: {json.dumps(summary, indent=2)}")
+    print(f"[Evaluation] ({active_ver}) Summary: {json.dumps(summary, indent=2)}")
     print(f"[Evaluation] Saved reports -> {json_out} and {md_out}")
     return report
 
@@ -74,8 +91,9 @@ def run_evaluation(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run independent evaluation against QA API")
     parser.add_argument("--base-url", default="http://localhost:8000", help="QA API base URL")
+    parser.add_argument("--kg-version", default=None, help="Explicit KG version tag (defaults to /health kg_version)")
     args = parser.parse_args()
-    run_evaluation(base_url=args.base_url)
+    run_evaluation(base_url=args.base_url, kg_version=args.kg_version)
 
 
 if __name__ == "__main__":

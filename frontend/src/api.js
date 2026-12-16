@@ -11,6 +11,19 @@ export const api = {
   graphStats: () => getJson("/graph/stats"),
   evalReport: () => getJson("/eval/report"),
   manifest: () => getJson("/kg/manifest"),
+  kgVersions: () => getJson("/kg/versions"),
+  switchVersion: async (kg_version) => {
+    const res = await fetch(`${API_BASE}/kg/switch`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kg_version }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Failed to switch version (${res.status})`);
+    }
+    return res.json();
+  },
   ask: async (question) => {
     const res = await fetch(`${API_BASE}/ask`, {
       method: "POST",

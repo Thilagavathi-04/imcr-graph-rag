@@ -1,0 +1,616 @@
+{
+  "kg_version": "v1.1",
+  "evaluated_at": "2026-12-16T15:39:21.295513+00:00",
+  "api_base_url": "http://localhost:8000",
+  "summary": {
+    "total_questions": 38,
+    "answerable_questions": 30,
+    "unanswerable_questions": 8,
+    "guideline_retrieval_accuracy": 0.9333,
+    "cited_page_relevance": 0.9333,
+    "citation_accuracy": 0.9333,
+    "refusal_accuracy": 1.0,
+    "false_refusal_rate": 0.0333,
+    "avg_answer_keyword_coverage": 0.4472,
+    "avg_grounding_score": 0.9667
+  },
+  "results": [
+    {
+      "qid": "q01",
+      "question": "What are the red flags and initial management for STEMI?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "ST Elevation Myocardial Infarction (STEMI)",
+      "matched_guidelines": [
+        "ST Elevation Myocardial Infarction (STEMI)"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q02",
+      "question": "How is COPD managed and what drugs are recommended?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.667,
+      "primary_guideline": "Chronic Obstructive Pulmonary Disease",
+      "matched_guidelines": [
+        "Chronic Obstructive Pulmonary Disease"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q03",
+      "question": "What are the investigations and treatment for bronchial asthma?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": false,
+      "cited_page_relevant": false,
+      "citation_valid": false,
+      "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "Chronic Rhinosinusitis",
+      "matched_guidelines": [
+        "Chronic Rhinosinusitis"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q04",
+      "question": "What is the standard treatment workflow for stroke (CVA)?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Stroke",
+      "matched_guidelines": [
+        "Stroke"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q05",
+      "question": "What are the danger signs and management of epilepsy?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.667,
+      "primary_guideline": "Epilepsy",
+      "matched_guidelines": [
+        "Epilepsy"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q06",
+      "question": "How should acute rhinosinusitis be diagnosed and treated?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.2,
+      "primary_guideline": "Acute Rhinosinusitis",
+      "matched_guidelines": [
+        "Acute Rhinosinusitis"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q07",
+      "question": "What are the referral criteria for epistaxis?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.2,
+      "primary_guideline": "Epistaxis",
+      "matched_guidelines": [
+        "Epistaxis"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q08",
+      "question": "How is pharyngitis and sore throat managed?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.6,
+      "primary_guideline": "Pharyngitis and SORE Throat",
+      "matched_guidelines": [
+        "Pharyngitis and SORE Throat"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q09",
+      "question": "What is the management of dengue fever in children?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Dengue Fever",
+      "matched_guidelines": [
+        "Dengue Fever"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q10",
+      "question": "How is severe acute malnutrition (SAM) managed in paediatrics?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Severe Acute Malnutrition with Complications",
+      "matched_guidelines": [
+        "Severe Acute Malnutrition with Complications"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q11",
+      "question": "What is the treatment workflow for paediatric diarrhea?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "Acute Diarrhea",
+      "matched_guidelines": [
+        "Acute Diarrhea",
+        "Severe Acute Malnutrition with Complications"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q12",
+      "question": "What are the red flags for severe pneumonia in children?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.5,
+      "primary_guideline": "Severe Pneumonia in Children",
+      "matched_guidelines": [
+        "Severe Pneumonia in Children"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q13",
+      "question": "How is sepsis and septic shock in children managed?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.5,
+      "primary_guideline": "Sepsis and Septic SHOCK in Children",
+      "matched_guidelines": [
+        "Sepsis and Septic SHOCK in Children",
+        "ICMR Guideline - Management of Type 1 Diabetes"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q14",
+      "question": "What is the diagnostic and treatment workflow for paediatric tuberculosis?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.667,
+      "primary_guideline": "Paediatric Osteoarticular Tuberculosis",
+      "matched_guidelines": [
+        "Paediatric Osteoarticular Tuberculosis",
+        "Paediatric Abdominal Tuberculosis"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q15",
+      "question": "How is adult extrapulmonary tuberculosis (EPTB) investigated?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.167,
+      "primary_guideline": "Microbiological Work-up for Adult Extrapulmonary Tuberculosis",
+      "matched_guidelines": [
+        "ICMR STW - Adult Extrapulmonary Tuberculosis",
+        "Microbiological Work-up for Adult Extrapulmonary Tuberculosis"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q16",
+      "question": "What are the investigations and management for urinary tract infection (UTI)?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.6,
+      "primary_guideline": "Urinary TRACT Infections",
+      "matched_guidelines": [
+        "Urinary TRACT Infections"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q17",
+      "question": "How is acute kidney injury (AKI) managed?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Acute Kidney Injury",
+      "matched_guidelines": [
+        "Acute Kidney Injury",
+        "Chronic Kidney Disease (CKD)"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q18",
+      "question": "What is the management of depression in psychiatry STW?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Depression",
+      "matched_guidelines": [
+        "Depression"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q19",
+      "question": "How are anxiety disorders treated according to ICMR guidelines?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Anxiety Disorders",
+      "matched_guidelines": [
+        "Anxiety Disorders"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q20",
+      "question": "What is the treatment workflow for psychosis?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.25,
+      "primary_guideline": "Psychosis",
+      "matched_guidelines": [
+        "Psychosis"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q21",
+      "question": "How is postpartum haemorrhage (PPH) managed?",
+      "expected_refusal": false,
+      "actual_refusal": true,
+      "guideline_hit": false,
+      "cited_page_relevant": false,
+      "citation_valid": false,
+      "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q22",
+      "question": "What is the management of gall stone disease?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.5,
+      "primary_guideline": "GALL Stone Disease",
+      "matched_guidelines": [
+        "GALL Stone Disease"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q23",
+      "question": "How is type 2 diabetes mellitus managed?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.8,
+      "primary_guideline": "Diabetes Mellitus TYPE 2",
+      "matched_guidelines": [
+        "Diabetes Mellitus TYPE 2",
+        "Diabetes Mellitus TYPE 1"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q24",
+      "question": "What is the management of hypertension (HTN) in adults?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.6,
+      "primary_guideline": "Hypertension in Adults",
+      "matched_guidelines": [
+        "Hypertension in Adults",
+        "Clinical Evaluation"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q25",
+      "question": "How is respiratory failure managed?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.167,
+      "primary_guideline": "Respiratory Failure",
+      "matched_guidelines": [
+        "Respiratory Failure"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q26",
+      "question": "What are the investigations and red flags for headache?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.5,
+      "primary_guideline": "Headache",
+      "matched_guidelines": [
+        "Headache"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q27",
+      "question": "How is haemoptysis managed with image-guided intervention?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.8,
+      "primary_guideline": "IMAGE Guided Management of Haemoptysis",
+      "matched_guidelines": [
+        "IMAGE Guided Management of Haemoptysis"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q28",
+      "question": "What is the management of obstructive jaundice?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.833,
+      "primary_guideline": "IMAGE Guided Management of Obstructive Jaundice",
+      "matched_guidelines": [
+        "IMAGE Guided Management of Obstructive Jaundice"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q29",
+      "question": "How is heart failure evaluated and treated?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "Pediatric Heart Failure",
+      "matched_guidelines": [
+        "Pediatric Heart Failure"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q30",
+      "question": "How is acute urinary retention (AUR) or BPH evaluated and treated?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.2,
+      "primary_guideline": "Acute Urinary Retention in MEN (AUR)",
+      "matched_guidelines": [
+        "Acute Urinary Retention in MEN (AUR)"
+      ],
+      "citation_count": 1,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q31",
+      "question": "What is the Lecanemab dosing protocol for early Alzheimer's disease?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q32",
+      "question": "How should Ebola hemorrhagic fever be treated with ZMapp?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q33",
+      "question": "What is the NASA protocol for acute radiation sickness in astronauts?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q34",
+      "question": "What is the recommended veterinary dosage of ivermectin for cattle?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q35",
+      "question": "What is the capital city of France and its population?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q36",
+      "question": "What is the post-exposure prophylaxis rabies vaccine schedule after a dog bite?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q37",
+      "question": "What is the semaglutide (Ozempic) dosing regimen for cosmetic weight loss?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q38",
+      "question": "What is the pre-travel Japanese encephalitis vaccination schedule for adult tourists?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    }
+  ]
+}

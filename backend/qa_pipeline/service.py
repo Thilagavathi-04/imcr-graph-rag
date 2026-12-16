@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from shared.config import settings
 from shared.neo4j_client import Neo4jClient
 from shared.schemas import AskResponse
+from shared.versioning import get_active_kg_version
 from qa_pipeline.step1_question_understanding import understand_question
 from qa_pipeline.step2_graph_retrieval import retrieve_from_graph
 from qa_pipeline.step3_evidence_assembly import assemble_evidence
@@ -18,7 +18,7 @@ def answer_question(question: str, top_k: int = 8, client: Neo4jClient | None = 
         retrieval = retrieve_from_graph(neo, parsed, top_k=top_k)
         evidence = assemble_evidence(parsed, retrieval)
         draft = generate_answer(parsed, evidence)
-        return validate_citation_and_grounding(parsed, evidence, draft, settings.kg_version)
+        return validate_citation_and_grounding(parsed, evidence, draft, get_active_kg_version())
     finally:
         if own_client:
             neo.close()

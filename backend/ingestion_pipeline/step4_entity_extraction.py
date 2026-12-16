@@ -283,7 +283,20 @@ def _extract_drugs_and_doses_from_text(
     return found_any
 
 
-def extract_from_page(page: NormalizedPage) -> tuple[list[GraphNode], list[GraphRelationship]]:
+def extract_from_page(
+    page: NormalizedPage,
+    kg_version: str | None = None,
+) -> tuple[list[GraphNode], list[GraphRelationship]]:
+    ver = kg_version or settings.kg_version
+    nodes, rels = _extract_from_page_impl(page)
+    for n in nodes:
+        n.kg_version = ver
+    for r in rels:
+        r.kg_version = ver
+    return nodes, rels
+
+
+def _extract_from_page_impl(page: NormalizedPage) -> tuple[list[GraphNode], list[GraphRelationship]]:
     nodes: list[GraphNode] = []
     rels: list[GraphRelationship] = []
 
@@ -426,7 +439,10 @@ def extract_from_page(page: NormalizedPage) -> tuple[list[GraphNode], list[Graph
     return nodes, rels
 
 
-def run_entity_extraction(normalized_path: Path | None = None) -> tuple[list[GraphNode], list[GraphRelationship]]:
+def run_entity_extraction(
+    normalized_path: Path | None = None,
+    kg_version: str | None = None,
+) -> tuple[list[GraphNode], list[GraphRelationship]]:
     norm_file = normalized_path or (settings.extracted_dir / "all_normalized.jsonl")
     all_nodes: list[GraphNode] = []
     all_rels: list[GraphRelationship] = []
@@ -436,9 +452,9 @@ def run_entity_extraction(normalized_path: Path | None = None) -> tuple[list[Gra
             if not line.strip():
                 continue
             page = NormalizedPage(**json.loads(line))
-            n_list, r_list = extract_from_page(page)
+            n_list, r_list = extract_from_page(page, kg_version=kg_version)
             all_nodes.extend(n_list)
             all_rels.extend(r_list)
 
-    print(f"[EntityExtraction] Raw extracted: {len(all_nodes)} nodes, {len(all_rels)} relationships")
+    print(f"[EntityExtraction] Raw extracted: {len(all_nodes)} nodes, {len(all_rels)} relationships (kg_version={kg_version or settings.kg_version})")
     return all_nodes, all_rels

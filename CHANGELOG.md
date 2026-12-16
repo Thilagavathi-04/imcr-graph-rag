@@ -3,6 +3,20 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.3.0] - 2026-12-16
+### Added
+- Shared KG version registry (`backend/shared/versioning.py`) tracking `snapshots/active_version.json`, semantic auto-bumping (`v1.0` -> `v1.1`), and snapshot/evaluation metadata listing.
+- Shared Neo4j snapshot loader (`backend/shared/snapshot_loader.py`) used by both ingestion and serving without coupling them.
+- `GET /kg/versions` and `POST /kg/switch` API endpoints (`backend/qa_pipeline/api.py`) for instant snapshot switching and rollback.
+- Immutable snapshot protection (`--kg-version`, `--bump`, `--force`) in `backend/ingestion_pipeline/run_ingestion.py` and `step6_validation_and_load.py`.
+- Version-aware evaluation (`backend/evaluation_pipeline/run_evaluation.py` auto-detects `/health` `kg_version` and writes `reports/eval_report_<version>.*`).
+- **Graph Versions & Rollback** comparison and one-click version switcher UI in `frontend/src/sections/GraphSection.jsx` and `App.jsx`.
+
+### Changed
+- Eliminated 1,037 cross-label duplicates in `backend/ingestion_pipeline/step5_resolution.py` via specificity-ranked canonical deduplication (`Condition > Drug > Dose > Investigation > Procedure > RedFlag > ReferralCriterion > Symptom > CareLevel > ClinicalRule`).
+- Added ministerial/author/committee/affiliation & TOC page filtering in `backend/shared/text_utils.py`, stripping 326+ admin bio noise nodes.
+- Built and evaluated `snapshots/kg_v1.1/` (**20,567 unique nodes**, **25,257 relationships**, `0` cross-label duplicates, `0` admin bio noise) alongside preserved `snapshots/kg_v1.0/` (`22,171` nodes).
+
 ## [1.2.0] - 2026-12-16
 ### Added
 - `[build-system]` and `[tool.setuptools.packages.find]` in `backend/pyproject.toml` so `shared`, `ingestion_pipeline`, `qa_pipeline`, and `evaluation_pipeline` install cleanly without `PYTHONPATH` overrides.

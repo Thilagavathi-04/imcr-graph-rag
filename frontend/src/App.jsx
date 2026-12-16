@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 import { api } from "./api.js";
 import Sidebar from "./components/Sidebar.jsx";
@@ -11,12 +11,15 @@ export default function App() {
   const [section, setSection] = useState("assistant");
   const [status, setStatus] = useState(null);
 
-  useEffect(() => {
-    const load = () => api.status().then(setStatus).catch(() => setStatus(null));
-    load();
-    const t = setInterval(load, 30000);
-    return () => clearInterval(t);
+  const refreshStatus = useCallback(() => {
+    return api.status().then(setStatus).catch(() => setStatus(null));
   }, []);
+
+  useEffect(() => {
+    refreshStatus();
+    const t = setInterval(refreshStatus, 30000);
+    return () => clearInterval(t);
+  }, [refreshStatus]);
 
   return (
     <div className="layout">
@@ -26,8 +29,8 @@ export default function App() {
         <div className={section === "assistant" ? "section-host" : "section-host hidden"}>
           <AssistantSection kgVersion={status?.kg_version} />
         </div>
-        {section === "graph" && <GraphSection />}
-        {section === "evaluation" && <EvaluationSection />}
+        {section === "graph" && <GraphSection onVersionChanged={refreshStatus} />}
+        {section === "evaluation" && <EvaluationSection key={status?.kg_version || "eval"} />}
         {section === "pipelines" && <PipelinesSection status={status} />}
       </main>
     </div>

@@ -157,8 +157,24 @@ FILLER_PATTERNS = [
     r"^na$",
     r"^-+$",
     r"^\d+([./-]\d+)*$",
+    r"^(essential\s+tests|indications|contraindications|ask\s+examine|general\s+measures|"
+    r"supportive\s+care|clinical\s+features|investigations|treatment|management|"
+    r"follow[\s-]*up|complications|prognosis|prevention|classification|etiology|"
+    r"pathophysiology|epidemiology)$",
 ]
 _FILLER_RE = [re.compile(p, re.IGNORECASE) for p in FILLER_PATTERNS]
+
+_ADMIN_AFFILIATION_RE = re.compile(
+    r"\b(union\s+minister|minister\s+of\s+(?:state\s+for\s+)?health|director\s+general|"
+    r"secretary,?\s*(?:dhr|dept\.?\s*of\s*health)|scientist\s+['\"]?[a-g]['\"]?\b|"
+    r"icmr\s+hqrs?\.?|prof\.?\s*(?:&|and)\s*head|head,\s+division\s+of|"
+    r"concept\s+and\s+compilation|drafting\s+committee|task\s+force|working\s+group|"
+    r"member\s+secretary|chairperson|co-chair|convener|"
+    r"(?:lhmc|ucms|mamc|aiims|vmmc|rml|gtb|ilbs),?\s*new\s+delhi|"
+    r"mdrf,?\s*chennai|pgimer|jipmer|nimhans|govt\.?\s+of\s+india|mohfw|"
+    r"icmr,?\s*new\s+delhi|team\s+lead,?\s*icmr)\b",
+    re.I,
+)
 
 _DATE_LIKE_RE = re.compile(
     r"^(?:(january|february|march|april|may|june|july|august|september|october|november|december|"
@@ -206,6 +222,9 @@ _FRONT_MATTER_PAGE_CUES = [
     re.compile(r"\beditorial\s+board\b", re.I),
     re.compile(r"\bprinted\s+in\s+india\b", re.I),
     re.compile(r"\bspeciali?ties\s+covered\s+in\s+this\s+edition\b", re.I),
+    re.compile(r"\bconcept\s+and\s+compilation\b", re.I),
+    re.compile(r"\bunion\s+minister\s+of\s+health\b", re.I),
+    re.compile(r"\bdrafting\s+committee\b", re.I),
 ]
 
 
@@ -268,6 +287,8 @@ def is_date_or_front_matter_title(text: str) -> bool:
         re.I,
     ):
         return True
+    if _ADMIN_AFFILIATION_RE.search(s):
+        return True
     return False
 
 
@@ -282,8 +303,20 @@ def is_front_matter_page(text: str) -> bool:
     # Pure table of contents page (many dotted leaders or "• INTRODUCTION" + short all-caps list)
     if s.count("...") >= 4 or re.search(r"^•\s*INTRODUCTION\b", s, re.I):
         return True
-    # Pure references / bibliography page
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    # Author / committee / ministerial roster pages
+    admin_lines = sum(1 for ln in lines[:30] if _ADMIN_AFFILIATION_RE.search(ln))
+    if admin_lines >= 3:
+        return True
+    # Short all-caps TOC entries with no verbs/punctuation
+    if len(lines) >= 6:
+        toc_lines = sum(
+            1 for ln in lines[:25]
+            if len(ln) <= 65 and ln.isupper() and not re.search(r"[.,;:]", ln)
+        )
+        if toc_lines / min(len(lines), 25) >= 0.55:
+            return True
+    # Pure references / bibliography page
     if lines and re.match(r"^(references|bibliography|further\s+reading)$", lines[0], re.I):
         return True
     bib_lines = sum(1 for ln in lines[:15] if is_bibliography_or_reference(ln))
