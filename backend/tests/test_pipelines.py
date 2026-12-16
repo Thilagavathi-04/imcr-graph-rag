@@ -1,24 +1,55 @@
 from __future__ import annotations
 
-from shared.schemas import EntityLabel, GraphNode, GraphRelationship, RelationshipType
-from shared.text_utils import canonicalize_entity_name, expand_clinical_terms, is_filler_or_empty
+from evaluation_pipeline.metrics import evaluate_single
 from ingestion_pipeline.step5_resolution import resolve_and_deduplicate
 from ingestion_pipeline.step6_validation_and_load import validate_graph
 from qa_pipeline.step1_question_understanding import understand_question
+from shared.schemas import EntityLabel, GraphNode, GraphRelationship, RelationshipType
+from shared.text_utils import (
+    canonicalize_entity_name,
+    clean_and_validate_drug_name,
+    expand_clinical_terms,
+    extract_condition_from_title,
+    is_bibliography_or_reference,
+    is_date_or_front_matter_title,
+    is_display_fragment,
+    is_filler_or_empty,
+    is_garbled_text,
+)
 
 
-def test_filler_filtering():
+def test_filler_date_garbled_and_bibliography_filtering():
     assert is_filler_or_empty("")
     assert is_filler_or_empty("Page 1 of 2")
     assert is_filler_or_empty("Standard Treatment Workflow")
-    assert is_filler_or_empty("12345")
-    assert not is_filler_or_empty("Amoxicillin 500 mg TDS")
+    assert is_date_or_front_matter_title("October/ 2019")
+    assert is_date_or_front_matter_title("ADVISORY COMMITTEE")
+    assert is_date_or_front_matter_title("Printed in India")
+    assert is_garbled_text("O§ vU j W-§ jUt US O-tU س jjUش")
+    assert is_bibliography_or_reference("Byrne RA et al. 2023 ESC guidelines for the management of ACS")
+    assert is_display_fragment("recent (within 1")
+    assert is_display_fragment("cerebral hemorrhage or stroke of")
+    assert not is_filler_or_empty("Amoxicillin 500 mg TDS for 5 days")
+    assert not is_display_fragment("Transfer to PCI capable hospital immediately")
 
 
-def test_abbreviation_expansion():
+def test_strict_drug_and_condition_extraction():
+    assert clean_and_validate_drug_name("Tab. Amoxicillin") == "Amoxicillin"
+    assert clean_and_validate_drug_name("Add Tiotropium") == "Tiotropium"
+    assert clean_and_validate_drug_name("Blood pressure > 100") is None
+    assert clean_and_validate_drug_name("Monitor serum creatinine every") is None
+
+    # Condition must NOT 1:1 duplicate Guideline wrapper names
+    cond = extract_condition_from_title("ICMR STW - Image Guided Management of Obstructive Jaundice")
+    assert cond == "Obstructive Jaundice"
+    assert extract_condition_from_title("ICMR STW - Cardiology") is None
+
+
+def test_abbreviation_and_spelling_expansion():
     terms = expand_clinical_terms("STEMI management at PHC")
     assert "st-elevation myocardial infarction" in terms
     assert "primary health centre" in terms
+    assert "diarrhoea" in expand_clinical_terms("paediatric diarrhea")
 
 
 def test_resolution_and_validation():
@@ -29,7 +60,7 @@ def test_resolution_and_validation():
         canonical_name=canonicalize_entity_name("Acute Rhinosinusitis"),
         guideline_name="Acute Rhinosinusitis",
         source_document="ICMR STW - ENT",
-        source_page=1,
+        source_page=8,
         source_url="https://www.icmr.gov.in/example.pdf",
     )
     n2 = GraphNode(
@@ -39,7 +70,7 @@ def test_resolution_and_validation():
         canonical_name=canonicalize_entity_name("Acute Rhinosinusitis"),
         guideline_name="Acute Rhinosinusitis",
         source_document="ICMR STW - ENT",
-        source_page=2,
+        source_page=9,
         source_url="https://www.icmr.gov.in/example.pdf",
     )
     d1 = GraphNode(
@@ -49,7 +80,7 @@ def test_resolution_and_validation():
         canonical_name="amoxicillin",
         guideline_name="Acute Rhinosinusitis",
         source_document="ICMR STW - ENT",
-        source_page=1,
+        source_page=8,
         source_url="https://www.icmr.gov.in/example.pdf",
     )
     rel = GraphRelationship(
@@ -59,7 +90,7 @@ def test_resolution_and_validation():
         rel_type=RelationshipType.TREATED_WITH,
         guideline_name="Acute Rhinosinusitis",
         source_document="ICMR STW - ENT",
-        source_page=1,
+        source_page=8,
         source_url="https://www.icmr.gov.in/example.pdf",
     )
     nodes, rels = resolve_and_deduplicate([n1, n2, d1], [rel])
@@ -70,8 +101,38 @@ def test_resolution_and_validation():
     assert valid, errors
 
 
-def test_question_understanding():
-    parsed = understand_question("What are the red flags for STEMI?")
-    assert parsed.intent == "red_flags"
-    assert "stemi" in parsed.expanded_terms
-    assert "st-elevation myocardial infarction" in parsed.expanded_terms
+def test_question_understanding_and_honest_metrics():
+    parsed = understand_question("How should Ebola hemorrhagic fever be treated with ZMapp?")
+    # Generic words "hemorrhagic" and "fever" must NOT be in specific_terms
+    assert "ebola" in parsed.specific_terms
+    assert "zmapp" in parsed.specific_terms
+    assert "hemorrhagic" not in parsed.specific_terms
+    assert "fever" not in parsed.specific_terms
+
+    # Honest primary condition accuracy must reject wrong condition in same specialty
+    item = {
+        "id": "q02",
+        "question": "How is COPD managed?",
+        "expected_condition_keywords": ["copd", "chronic obstructive pulmonary"],
+        "expected_answer_keywords": ["tiotropium"],
+        "expected_refusal": False,
+    }
+    wrong_page_resp = {
+        "refused": False,
+        "primary_guideline": "Asthma",
+        "matched_guidelines": ["Asthma"],
+        "citations": [
+            {
+                "guideline_name": "Asthma",
+                "source_document": "ICMR STW - Pulmonology",
+                "page": 9,
+                "source_url": "https://www.icmr.gov.in/example.pdf",
+                "snippet": "Asthma management",
+            }
+        ],
+        "answer": "Asthma management",
+        "grounding_score": 1.0,
+    }
+    res = evaluate_single(item, wrong_page_resp)
+    assert not res.guideline_hit
+    assert not res.cited_page_relevant

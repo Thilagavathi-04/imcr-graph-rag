@@ -53,6 +53,7 @@ class ExtractedPage(BaseModel):
     text: str
     tables: list[list[list[str]]] = Field(default_factory=list)
     blocks: list[dict[str, Any]] = Field(default_factory=list)
+    flowchart_edges: list[dict[str, str]] = Field(default_factory=list)
     extraction_method: str
     ocr_used: bool = False
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,14 +16,14 @@ from shared.schemas import (
     GraphRelationship,
     SourceDocumentMeta,
 )
-from shared.text_utils import is_filler_or_empty
+from shared.text_utils import is_display_fragment, is_filler_or_empty
 
 
 def validate_graph(
     nodes: list[GraphNode],
     rels: list[GraphRelationship],
 ) -> tuple[bool, list[str]]:
-    """Validate schema, provenance, uniqueness, and non-filler quality."""
+    """Validate schema, provenance, uniqueness, and non-filler/non-fragment quality."""
     errors: list[str] = []
     seen_ids: set[str] = set()
     seen_keys: set[tuple[str, str]] = set()
@@ -39,6 +40,8 @@ def validate_graph(
 
         if is_filler_or_empty(n.name):
             errors.append(f"Filler/empty node name: {n.node_id} ({n.name})")
+        if n.label not in (EntityLabel.DOSE, EntityLabel.DRUG) and is_display_fragment(n.name):
+            errors.append(f"Fragment node name: {n.node_id} ({n.name})")
         if not n.source_document or n.source_page < 1 or not n.source_url:
             errors.append(f"Missing provenance on node: {n.node_id}")
 
@@ -102,7 +105,10 @@ def export_versioned_snapshot(
         validation_errors=errors,
     )
     manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
-    print(f"[Snapshot] Exported KG {ver} -> {snap_dir} (valid={valid}, nodes={len(nodes)}, rels={len(rels)})")
+    print(
+        f"[Snapshot] Exported KG {ver} -> {snap_dir} "
+        f"(valid={valid}, nodes={len(nodes)}, rels={len(rels)})"
+    )
     return manifest
 
 
@@ -110,17 +116,24 @@ def load_to_neo4j(
     nodes: list[GraphNode],
     rels: list[GraphRelationship],
     clear_existing: bool = True,
-    batch_size: int = 500,
+    batch_size: int = 5000,
 ) -> dict:
+    t0 = time.perf_counter()
     client = Neo4jClient()
     client.verify_connectivity()
     client.setup_schema()
 
     with client.session() as sess:
         if clear_existing:
-            sess.run("MATCH (n) DETACH DELETE n")
+            # Batch-delete to keep transaction memory tiny
+            while True:
+                deleted = sess.run(
+                    "MATCH (n) WITH n LIMIT 10000 DETACH DELETE n RETURN count(*) AS c"
+                ).single()["c"]
+                if deleted == 0:
+                    break
 
-        # Group nodes by label for clean Cypher MERGE
+        # Group nodes by label; every node also gets shared :Entity label for O(1) index joins
         by_label: dict[EntityLabel, list[dict]] = {}
         for n in nodes:
             props = {
@@ -143,14 +156,22 @@ def load_to_neo4j(
         for label, rows in by_label.items():
             for i in range(0, len(rows), batch_size):
                 batch = rows[i : i + batch_size]
-                sess.run(
-                    f"UNWIND $batch AS row "
-                    f"MERGE (n:`{label.value}` {{node_id: row.node_id}}) "
-                    f"SET n += row",
-                    batch=batch,
-                )
+                if clear_existing:
+                    sess.run(
+                        f"UNWIND $batch AS row "
+                        f"CREATE (n:Entity:`{label.value}`) "
+                        f"SET n = row",
+                        batch=batch,
+                    )
+                else:
+                    sess.run(
+                        f"UNWIND $batch AS row "
+                        f"MERGE (n:Entity:`{label.value}` {{node_id: row.node_id}}) "
+                        f"SET n += row",
+                        batch=batch,
+                    )
 
-        # Group relationships by rel_type
+        # Group relationships by rel_type; join on indexed :Entity(node_id)
         by_type: dict[str, list[dict]] = {}
         for r in rels:
             by_type.setdefault(r.rel_type.value, []).append(
@@ -170,16 +191,55 @@ def load_to_neo4j(
         for rtype, rows in by_type.items():
             for i in range(0, len(rows), batch_size):
                 batch = rows[i : i + batch_size]
-                sess.run(
-                    f"UNWIND $batch AS row "
-                    f"MATCH (a {{node_id: row.source_id}}) "
-                    f"MATCH (b {{node_id: row.target_id}}) "
-                    f"MERGE (a)-[r:`{rtype}` {{rel_id: row.rel_id}}]->(b) "
-                    f"SET r += row",
-                    batch=batch,
-                )
+                if clear_existing:
+                    sess.run(
+                        f"UNWIND $batch AS row "
+                        f"MATCH (a:Entity {{node_id: row.source_id}}) "
+                        f"MATCH (b:Entity {{node_id: row.target_id}}) "
+                        f"CREATE (a)-[r:`{rtype}`]->(b) "
+                        f"SET r = row",
+                        batch=batch,
+                    )
+                else:
+                    sess.run(
+                        f"UNWIND $batch AS row "
+                        f"MATCH (a:Entity {{node_id: row.source_id}}) "
+                        f"MATCH (b:Entity {{node_id: row.target_id}}) "
+                        f"MERGE (a)-[r:`{rtype}` {{rel_id: row.rel_id}}]->(b) "
+                        f"SET r += row",
+                        batch=batch,
+                    )
 
+    elapsed = time.perf_counter() - t0
     counts = client.get_counts_by_type()
     client.close()
-    print(f"[Neo4j] Loaded {counts['total_nodes']} nodes, {counts['total_relationships']} relationships")
+    print(
+        f"[Neo4j] Loaded {counts['total_nodes']} nodes, "
+        f"{counts['total_relationships']} relationships in {elapsed:.2f}s"
+    )
     return counts
+
+
+def load_snapshot_to_neo4j(
+    kg_version: str | None = None,
+    snapshot_dir: Path | None = None,
+    clear_existing: bool = True,
+) -> dict:
+    ver = kg_version or settings.kg_version
+    snap_dir = snapshot_dir or (settings.snapshots_dir / f"kg_{ver}")
+    nodes_file = snap_dir / "nodes.jsonl"
+    rels_file = snap_dir / "relationships.jsonl"
+    if not nodes_file.exists() or not rels_file.exists():
+        raise FileNotFoundError(f"Snapshot files missing in {snap_dir}")
+
+    nodes = [
+        GraphNode(**json.loads(line))
+        for line in nodes_file.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    rels = [
+        GraphRelationship(**json.loads(line))
+        for line in rels_file.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    return load_to_neo4j(nodes, rels, clear_existing=clear_existing)

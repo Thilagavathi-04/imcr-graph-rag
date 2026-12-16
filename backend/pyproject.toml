@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "icmr-graph-rag-backend"
-version = "1.0.0"
+version = "1.2.0"
 description = "Modular ICMR Clinical Knowledge Graph Ingestion, GraphRAG Q&A Serving, and Independent Evaluation"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -24,3 +28,7 @@ dependencies = [
 dev = [
     "pytest>=8.3.0",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shared*", "ingestion_pipeline*", "qa_pipeline*", "evaluation_pipeline*"]

@@ -11,8 +11,10 @@ venv/
 # Environment & secrets
 .env
 
-# Data & artifacts (downloaded PDFs, Neo4j volumes, caches)
+# Data & artifacts (downloaded PDFs, Neo4j volumes, extraction caches)
 data/raw_pdfs/*.pdf
+data/raw_pdfs/manifest_sources.json
+data/extracted/
 data/neo4j/
 *.log
 

@@ -1,246 +1,16 @@
 {
   "kg_version": "v1.0",
-  "created_at": "2026-12-15T23:23:51.236269+00:00",
+  "created_at": "2026-12-16T15:20:21.600934+00:00",
   "source_documents": [
     {
-      "doc_id": "icmr_f139b8940a2c",
-      "title": "ICMR STW - Pulmonology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952328_pulmonology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952328_pulmonology_all.pdf",
-      "sha256": "f139b8940a2c10ad9e08ab26432b67be19feb2e52a9d77ac9a1a60d1667127f5",
-      "file_size_bytes": 3281801,
-      "page_count": 14,
-      "downloaded_at": "2026-12-15T23:05:33.418130+00:00"
-    },
-    {
-      "doc_id": "icmr_1ba5d623f54a",
-      "title": "ICMR STW - Psychiatry",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952331_psychiatry_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952331_psychiatry_all.pdf",
-      "sha256": "1ba5d623f54afa05a66b35968a00732bd16b8d9bd2a83bee6294b93659331332",
-      "file_size_bytes": 4959263,
-      "page_count": 18,
-      "downloaded_at": "2026-12-15T23:05:34.758230+00:00"
-    },
-    {
-      "doc_id": "icmr_f823e37bfa6b",
-      "title": "ICMR STW - Paediatrics",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952336_paediatrics_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952336_paediatrics_all.pdf",
-      "sha256": "f823e37bfa6bbe2477fceee1587108ecc3b32e828500d177c7e3a2669a60895b",
-      "file_size_bytes": 2126160,
-      "page_count": 17,
-      "downloaded_at": "2026-12-15T23:05:35.579704+00:00"
-    },
-    {
-      "doc_id": "icmr_9532ad9e8692",
-      "title": "ICMR STW - Neurology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952342_neurology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952342_neurology_all.pdf",
-      "sha256": "9532ad9e8692cf19fefc210f2ddd6ff02e6b0ab838a518d6cc9d9111f5dc9e3a",
-      "file_size_bytes": 1928870,
-      "page_count": 16,
-      "downloaded_at": "2026-12-15T23:05:36.407082+00:00"
-    },
-    {
-      "doc_id": "icmr_30b2714d1cd3",
-      "title": "ICMR STW - Ent",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952349_ent.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952349_ent.pdf",
-      "sha256": "30b2714d1cd368c92b025378d0b8f95c302ddf911d90eebdd247c3e9def0aa7c",
-      "file_size_bytes": 2741745,
-      "page_count": 17,
-      "downloaded_at": "2026-12-15T23:05:37.372490+00:00"
-    },
-    {
-      "doc_id": "icmr_839fb5c856c3",
-      "title": "ICMR STW - Ent Hearing Impairment",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952350_ent_hearing_impairment.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952350_ent_hearing_impairment.pdf",
-      "sha256": "839fb5c856c31c1a59d4412c7ead67c932b280b8a3e74e0b0be90c2a38e64208",
-      "file_size_bytes": 337508,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:05:37.660332+00:00"
-    },
-    {
-      "doc_id": "icmr_f459aff51307",
-      "title": "ICMR STW - Paediatric Tuberculosis",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725964681_paediatric_tuberculosis_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725964681_paediatric_tuberculosis_all.pdf",
-      "sha256": "f459aff5130796ce2f3b3f952e885087e906d5e225f9a4a992c0dc197e1e08f0",
-      "file_size_bytes": 6599597,
-      "page_count": 16,
-      "downloaded_at": "2026-12-15T23:05:39.632303+00:00"
-    },
-    {
-      "doc_id": "icmr_f5b1b9916384",
-      "title": "ICMR STW - Investigations  Treatment",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725964685_investigations__treatment_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725964685_investigations__treatment_all.pdf",
-      "sha256": "f5b1b9916384bf25696d3ba5ffe74c7d44524f31929b42c7266984d66ab020ad",
-      "file_size_bytes": 1632666,
-      "page_count": 13,
-      "downloaded_at": "2026-12-15T23:05:40.329409+00:00"
-    },
-    {
-      "doc_id": "icmr_1f5c18ee6b71",
-      "title": "ICMR STW - Dermatology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725967364_dermatology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725967364_dermatology_all.pdf",
-      "sha256": "1f5c18ee6b71f19d9058ee707897d8bf31cf026baa3c8182f40acdf2932a2c2a",
-      "file_size_bytes": 3856094,
-      "page_count": 26,
-      "downloaded_at": "2026-12-15T23:05:41.536447+00:00"
-    },
-    {
-      "doc_id": "icmr_27904574ae10",
-      "title": "ICMR STW - Gastroenterology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567562_gastroenterology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726567562_gastroenterology_all.pdf",
-      "sha256": "27904574ae10ec33a771a1f15da6dceba0649298183791f5cf79c848be514401",
-      "file_size_bytes": 2231339,
-      "page_count": 16,
-      "downloaded_at": "2026-12-15T23:05:42.301182+00:00"
-    },
-    {
-      "doc_id": "icmr_dde993005d62",
-      "title": "ICMR STW - General Surgery",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567742_general_surgery_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726567742_general_surgery_all.pdf",
-      "sha256": "dde993005d628602482e348acd52cd5f5339c1dbe375410bd67f0b01a421f027",
-      "file_size_bytes": 2111582,
-      "page_count": 17,
-      "downloaded_at": "2026-12-15T23:05:43.086414+00:00"
-    },
-    {
-      "doc_id": "icmr_7522f6b07838",
-      "title": "ICMR STW - Haemolytic Anaemia",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568316_haemolytic_anaemia_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568316_haemolytic_anaemia_all.pdf",
-      "sha256": "7522f6b07838966b5c0b804b3b4749c4a59192f5c705e81fccdd5743443e2801",
-      "file_size_bytes": 1631885,
-      "page_count": 13,
-      "downloaded_at": "2026-12-15T23:05:43.902600+00:00"
-    },
-    {
-      "doc_id": "icmr_8f5431bab0de",
-      "title": "ICMR STW - Infertility",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568410_infertility_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568410_infertility_all.pdf",
-      "sha256": "8f5431bab0ded67602e23aeded8f5268c9c956e0c5e0fa42861b534ef29b266b",
-      "file_size_bytes": 1593496,
-      "page_count": 13,
-      "downloaded_at": "2026-12-15T23:05:45.011049+00:00"
-    },
-    {
-      "doc_id": "icmr_6b0569b9ee6d",
-      "title": "ICMR STW - Neonatology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_neonatology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568619_neonatology_all.pdf",
-      "sha256": "6b0569b9ee6daa3bd76bad3354c6b58ca8fa49b927fd9df7fc9c65c99f565905",
-      "file_size_bytes": 2776956,
-      "page_count": 22,
-      "downloaded_at": "2026-12-15T23:05:46.109516+00:00"
-    },
-    {
-      "doc_id": "icmr_16bec99a4d39",
-      "title": "ICMR STW - Oncology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568902_oncology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568902_oncology_all.pdf",
-      "sha256": "16bec99a4d390d0c77261c75f6291d24c552eb0e0d145b4a39dbd2d642b04120",
-      "file_size_bytes": 2041983,
-      "page_count": 15,
-      "downloaded_at": "2026-12-15T23:05:46.959491+00:00"
-    },
-    {
-      "doc_id": "icmr_ae9977b69718",
-      "title": "ICMR STW - Ophthalmology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726569102_ophthalmology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726569102_ophthalmology_all.pdf",
-      "sha256": "ae9977b6971828c56ce02722c385137467f13eab7a067b97842c9bdc2ec6bc1f",
-      "file_size_bytes": 1885519,
-      "page_count": 15,
-      "downloaded_at": "2026-12-15T23:05:47.680410+00:00"
-    },
-    {
-      "doc_id": "icmr_04b35e01e904",
-      "title": "ICMR STW - Paediatric Surgery",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726569368_paediatric_surgery_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726569368_paediatric_surgery_all.pdf",
-      "sha256": "04b35e01e904913f71ee76125de0399a79734a093b3c4cfbbdc2770b15948ab4",
-      "file_size_bytes": 2414211,
-      "page_count": 17,
-      "downloaded_at": "2026-12-15T23:05:48.695040+00:00"
-    },
-    {
-      "doc_id": "icmr_f67f3bd6d275",
-      "title": "ICMR STW - Ctvs",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643576_6_ctvs_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726643576_6_ctvs_all.pdf",
-      "sha256": "f67f3bd6d2755021c209b21ce7a2936f858a704c0ae5475b4766b98ecf0becd5",
-      "file_size_bytes": 2824545,
-      "page_count": 6,
-      "downloaded_at": "2026-12-15T23:05:49.675006+00:00"
-    },
-    {
-      "doc_id": "icmr_7e49dbb043e8",
-      "title": "ICMR STW - Interventional Radiology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644010_8_interventional_radiology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726644010_8_interventional_radiology_all.pdf",
-      "sha256": "7e49dbb043e82d5ca4301595f9f8cac466ba9f7171632512ba20506e4de3ead9",
-      "file_size_bytes": 12426373,
-      "page_count": 9,
-      "downloaded_at": "2026-12-15T23:05:53.432174+00:00"
-    },
-    {
-      "doc_id": "icmr_65a648fd03ae",
-      "title": "ICMR STW - Neurosurgery",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645068_4_neurosurgery_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726645068_4_neurosurgery_all.pdf",
-      "sha256": "65a648fd03aea2fbb10e12f83c89dbed26562809d9e032f204017376c6f1b4a4",
-      "file_size_bytes": 737457,
-      "page_count": 3,
-      "downloaded_at": "2026-12-15T23:05:53.867730+00:00"
-    },
-    {
-      "doc_id": "icmr_c0a78ced94f0",
-      "title": "ICMR STW - Orthopaedics",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645313_12_orthopaedics_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726645313_12_orthopaedics_all.pdf",
-      "sha256": "c0a78ced94f0d7d47b44810a2b23541f9c32227706a683a4f1bfa5dc899595c9",
-      "file_size_bytes": 4059346,
-      "page_count": 11,
-      "downloaded_at": "2026-12-15T23:05:55.060725+00:00"
-    },
-    {
-      "doc_id": "icmr_3911eef08659",
-      "title": "ICMR STW - Pediatric Cardiology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726651145_7_pediatric_cardiology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726651145_7_pediatric_cardiology_all.pdf",
-      "sha256": "3911eef0865949665a69d91157305e9b7bad6dbd1832c61da7940fe758e4bcef",
-      "file_size_bytes": 2796875,
-      "page_count": 8,
-      "downloaded_at": "2026-12-15T23:05:56.058657+00:00"
-    },
-    {
-      "doc_id": "icmr_a963eeb72d7b",
-      "title": "ICMR STW - Orthopaedics",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1728474670_orthopaedics_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1728474670_orthopaedics_all.pdf",
-      "sha256": "a963eeb72d7becf229f1d0c24e5680f749087e89f1582c9b2f69720271383cb1",
-      "file_size_bytes": 1844743,
-      "page_count": 14,
-      "downloaded_at": "2026-12-15T23:05:56.830477+00:00"
-    },
-    {
-      "doc_id": "icmr_109adc1d3ba5",
-      "title": "ICMR STW - Urology",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768800256_urology_all.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1768800256_urology_all.pdf",
-      "sha256": "109adc1d3ba5654951a8f7a7ed942cec22867246d5ce764fe16ab16a4d54432a",
-      "file_size_bytes": 2385214,
-      "page_count": 15,
-      "downloaded_at": "2026-12-15T23:05:57.618122+00:00"
+      "doc_id": "icmr_a5ce736dbc59",
+      "title": "ICMR STW - Adult Extrapulmonary Tuberculosis",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725964687_adult-extrapulmonary-tuberculosis-all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725964687_adult-extrapulmonary-tuberculosis-all.pdf",
+      "sha256": "a5ce736dbc59ea0ec4d02ef9527050f37ab37ecae243b0de7cff2db32c571e42",
+      "file_size_bytes": 3125759,
+      "page_count": 21,
+      "downloaded_at": "2026-12-16T00:42:48.311585+00:00"
     },
     {
       "doc_id": "icmr_b8f77f595c64",
@@ -250,117 +20,27 @@
       "sha256": "b8f77f595c64b1786d51ddfa090cf4118bb1b1e670c98b41b3caffff9061e6af",
       "file_size_bytes": 11418252,
       "page_count": 17,
-      "downloaded_at": "2026-12-15T23:06:01.083386+00:00"
+      "downloaded_at": "2026-12-16T00:42:48.672757+00:00"
     },
     {
-      "doc_id": "icmr_5b01c817d941",
-      "title": "ICMR STW - Ent Acute Rhinosinusitis",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952292_ent_acute_rhinosinusitis.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952292_ent_acute_rhinosinusitis.pdf",
-      "sha256": "5b01c817d94102f1584784a32c865426b1b216cae1b43bd3a2a0f2c6ce6a2c76",
-      "file_size_bytes": 910565,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:01.481238+00:00"
+      "doc_id": "icmr_f67f3bd6d275",
+      "title": "ICMR STW - CTVS",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726643576_6_ctvs_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726643576_6_ctvs_all.pdf",
+      "sha256": "f67f3bd6d2755021c209b21ce7a2936f858a704c0ae5475b4766b98ecf0becd5",
+      "file_size_bytes": 2824545,
+      "page_count": 6,
+      "downloaded_at": "2026-12-16T00:42:48.798308+00:00"
     },
     {
-      "doc_id": "icmr_b6ef7c83a6b4",
-      "title": "ICMR STW - Ent Pharyngitis And Sore Throat",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952349_ent_pharyngitis_and_sore_throat.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952349_ent_pharyngitis_and_sore_throat.pdf",
-      "sha256": "b6ef7c83a6b4bd4042665d1635d658470cb7660b66a1948ee1f7d2bb151d0ba4",
-      "file_size_bytes": 916363,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:02.081302+00:00"
-    },
-    {
-      "doc_id": "icmr_a4b6aacccd64",
-      "title": "ICMR STW - Ent Neck Space Infection",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952350_ent_neck_space_infection.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952350_ent_neck_space_infection.pdf",
-      "sha256": "a4b6aacccd6401b9c3fcee564317abd2acdf71a53eaf14e2c30774b350a0c588",
-      "file_size_bytes": 914917,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:02.544002+00:00"
-    },
-    {
-      "doc_id": "icmr_c6db65faeaa3",
-      "title": "ICMR STW - Ent Otorrhoea",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952350_ent_otorrhoea.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952350_ent_otorrhoea.pdf",
-      "sha256": "c6db65faeaa3212f615e1cc64b6b163808001894144a0ed49a0d316e75a16281",
-      "file_size_bytes": 888887,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:03.026613+00:00"
-    },
-    {
-      "doc_id": "icmr_7716efaa5361",
-      "title": "ICMR STW - Ent Chronic Rhinosinusitis",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952351_ent_chronic_rhinosinusitis.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952351_ent_chronic_rhinosinusitis.pdf",
-      "sha256": "7716efaa53610355d98ce834eb0b619d235f6bdc36393e3441fa5edc756e3187",
-      "file_size_bytes": 1276253,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:03.794414+00:00"
-    },
-    {
-      "doc_id": "icmr_c41d4ef4dbd7",
-      "title": "ICMR STW - Ent Epistaxis",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952351_ent_epistaxis.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952351_ent_epistaxis.pdf",
-      "sha256": "c41d4ef4dbd7a4d53f2f25290246d530e8ddd46c7cc26fd5d26a32f71bd8d122",
-      "file_size_bytes": 994475,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:04.422433+00:00"
-    },
-    {
-      "doc_id": "icmr_cf608d06088b",
-      "title": "ICMR STW - Image Guided Management Of Vaginal Bleeding",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644012_6_image_guided_management_of_vaginal_bleeding.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726644012_6_image_guided_management_of_vaginal_bleeding.pdf",
-      "sha256": "cf608d06088b8447e107429ff1f92bbcf669486249c8fdc0177cb56aec7068be",
-      "file_size_bytes": 3851789,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:05.873154+00:00"
-    },
-    {
-      "doc_id": "icmr_cb749113ab33",
-      "title": "ICMR STW - Image Guided Management Of Varicose Veins",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644017_7_image_guided_management_of_varicose_veins.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726644017_7_image_guided_management_of_varicose_veins.pdf",
-      "sha256": "cb749113ab33246020a40abfd02f5d363376a80f643853662ef1cd5740cde38a",
-      "file_size_bytes": 36567700,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:29.049345+00:00"
-    },
-    {
-      "doc_id": "icmr_40c1d1ad9e3c",
-      "title": "ICMR STW - Image Guided Management Of Obstructive Jaundice",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644019_4_image_guided_management_of_obstructive_jaundice.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726644019_4_image_guided_management_of_obstructive_jaundice.pdf",
-      "sha256": "40c1d1ad9e3cbc3cd47e48908a0a8db401d6b597b8e6b5a1af5cb2823f7e44dd",
-      "file_size_bytes": 2534864,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:30.902662+00:00"
-    },
-    {
-      "doc_id": "icmr_dee85a5f4d4c",
-      "title": "ICMR STW - Image Guided Management Of Stroke",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644021_5_image_guided_management_of_stroke.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726644021_5_image_guided_management_of_stroke.pdf",
-      "sha256": "dee85a5f4d4ccfa9f5dd122862a23f5d76ecc3a066a87393f86e98951d3c5b0f",
-      "file_size_bytes": 15303351,
-      "page_count": 1,
-      "downloaded_at": "2026-12-15T23:06:42.100040+00:00"
-    },
-    {
-      "doc_id": "icmr_6ba477084f8e",
-      "title": "ICMR STW - Image Guided Management Of Haemoptysis",
-      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644027_2_image_guided_management_of_haemoptysis.pdf",
-      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726644027_2_image_guided_management_of_haemoptysis.pdf",
-      "sha256": "6ba477084f8e6def78d821e5b92b4ca1ac6ff3aa2e2db32966680acb3d579f19",
-      "file_size_bytes": 10810564,
-      "page_count": 2,
-      "downloaded_at": "2026-12-15T23:06:50.386464+00:00"
+      "doc_id": "icmr_1f5c18ee6b71",
+      "title": "ICMR STW - Dermatology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725967364_dermatology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725967364_dermatology_all.pdf",
+      "sha256": "1f5c18ee6b71f19d9058ee707897d8bf31cf026baa3c8182f40acdf2932a2c2a",
+      "file_size_bytes": 3856094,
+      "page_count": 26,
+      "downloaded_at": "2026-12-16T00:42:49.059036+00:00"
     },
     {
       "doc_id": "icmr_04ff0b4e016a",
@@ -370,7 +50,87 @@
       "sha256": "04ff0b4e016abfd6253c16405e920b9c44997cbbf5eea8fc6e702164181a9a99",
       "file_size_bytes": 4494992,
       "page_count": 18,
-      "downloaded_at": "2026-12-15T23:06:53.109280+00:00"
+      "downloaded_at": "2026-12-16T00:42:49.248781+00:00"
+    },
+    {
+      "doc_id": "icmr_30b2714d1cd3",
+      "title": "ICMR STW - ENT",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952349_ent.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952349_ent.pdf",
+      "sha256": "30b2714d1cd368c92b025378d0b8f95c302ddf911d90eebdd247c3e9def0aa7c",
+      "file_size_bytes": 2741745,
+      "page_count": 17,
+      "downloaded_at": "2026-12-16T00:42:49.441991+00:00"
+    },
+    {
+      "doc_id": "icmr_27904574ae10",
+      "title": "ICMR STW - Gastroenterology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567562_gastroenterology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726567562_gastroenterology_all.pdf",
+      "sha256": "27904574ae10ec33a771a1f15da6dceba0649298183791f5cf79c848be514401",
+      "file_size_bytes": 2231339,
+      "page_count": 16,
+      "downloaded_at": "2026-12-16T00:42:49.565915+00:00"
+    },
+    {
+      "doc_id": "icmr_dde993005d62",
+      "title": "ICMR STW - General Surgery",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567742_general_surgery_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726567742_general_surgery_all.pdf",
+      "sha256": "dde993005d628602482e348acd52cd5f5339c1dbe375410bd67f0b01a421f027",
+      "file_size_bytes": 2111582,
+      "page_count": 17,
+      "downloaded_at": "2026-12-16T00:42:49.680517+00:00"
+    },
+    {
+      "doc_id": "icmr_7522f6b07838",
+      "title": "ICMR STW - Haemolytic Anaemia",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568316_haemolytic_anaemia_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568316_haemolytic_anaemia_all.pdf",
+      "sha256": "7522f6b07838966b5c0b804b3b4749c4a59192f5c705e81fccdd5743443e2801",
+      "file_size_bytes": 1631885,
+      "page_count": 13,
+      "downloaded_at": "2026-12-16T00:42:49.778020+00:00"
+    },
+    {
+      "doc_id": "icmr_8f5431bab0de",
+      "title": "ICMR STW - Infertility",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568410_infertility_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568410_infertility_all.pdf",
+      "sha256": "8f5431bab0ded67602e23aeded8f5268c9c956e0c5e0fa42861b534ef29b266b",
+      "file_size_bytes": 1593496,
+      "page_count": 13,
+      "downloaded_at": "2026-12-16T00:42:49.901143+00:00"
+    },
+    {
+      "doc_id": "icmr_7e49dbb043e8",
+      "title": "ICMR STW - Interventional Radiology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644010_8_interventional_radiology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726644010_8_interventional_radiology_all.pdf",
+      "sha256": "7e49dbb043e82d5ca4301595f9f8cac466ba9f7171632512ba20506e4de3ead9",
+      "file_size_bytes": 12426373,
+      "page_count": 9,
+      "downloaded_at": "2026-12-16T00:42:50.215012+00:00"
+    },
+    {
+      "doc_id": "icmr_f5b1b9916384",
+      "title": "ICMR STW - TB Investigations & Treatment",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725964685_investigations__treatment_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725964685_investigations__treatment_all.pdf",
+      "sha256": "f5b1b9916384bf25696d3ba5ffe74c7d44524f31929b42c7266984d66ab020ad",
+      "file_size_bytes": 1632666,
+      "page_count": 13,
+      "downloaded_at": "2026-12-16T00:42:50.318268+00:00"
+    },
+    {
+      "doc_id": "icmr_6b0569b9ee6d",
+      "title": "ICMR STW - Neonatology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_neonatology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568619_neonatology_all.pdf",
+      "sha256": "6b0569b9ee6daa3bd76bad3354c6b58ca8fa49b927fd9df7fc9c65c99f565905",
+      "file_size_bytes": 2776956,
+      "page_count": 22,
+      "downloaded_at": "2026-12-16T00:42:50.437538+00:00"
     },
     {
       "doc_id": "icmr_bb03ab9fcc1f",
@@ -380,37 +140,309 @@
       "sha256": "bb03ab9fcc1fc0bf91925b0fdd6adf2696d5e66f47626f304ae2f0083906b233",
       "file_size_bytes": 17325404,
       "page_count": 16,
-      "downloaded_at": "2026-12-15T23:07:03.856738+00:00"
+      "downloaded_at": "2026-12-16T00:42:50.842149+00:00"
+    },
+    {
+      "doc_id": "icmr_9532ad9e8692",
+      "title": "ICMR STW - Neurology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952342_neurology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952342_neurology_all.pdf",
+      "sha256": "9532ad9e8692cf19fefc210f2ddd6ff02e6b0ab838a518d6cc9d9111f5dc9e3a",
+      "file_size_bytes": 1928870,
+      "page_count": 16,
+      "downloaded_at": "2026-12-16T00:42:50.994569+00:00"
+    },
+    {
+      "doc_id": "icmr_65a648fd03ae",
+      "title": "ICMR STW - Neurosurgery",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645068_4_neurosurgery_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726645068_4_neurosurgery_all.pdf",
+      "sha256": "65a648fd03aea2fbb10e12f83c89dbed26562809d9e032f204017376c6f1b4a4",
+      "file_size_bytes": 737457,
+      "page_count": 3,
+      "downloaded_at": "2026-12-16T00:42:51.084775+00:00"
+    },
+    {
+      "doc_id": "icmr_00c41a2e92ef",
+      "title": "ICMR STW - Obstetrics & Gynaecology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1771568637_obg_all-2.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1771568637_obg_all-2.pdf",
+      "sha256": "00c41a2e92ef453aa6ca769bc90b02fe96dda9aa19da8bc6a55aaec561513501",
+      "file_size_bytes": 2319299,
+      "page_count": 16,
+      "downloaded_at": "2026-12-16T00:42:54.438755+00:00"
+    },
+    {
+      "doc_id": "icmr_16bec99a4d39",
+      "title": "ICMR STW - Oncology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568902_oncology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726568902_oncology_all.pdf",
+      "sha256": "16bec99a4d390d0c77261c75f6291d24c552eb0e0d145b4a39dbd2d642b04120",
+      "file_size_bytes": 2041983,
+      "page_count": 15,
+      "downloaded_at": "2026-12-16T00:42:54.797391+00:00"
+    },
+    {
+      "doc_id": "icmr_ae9977b69718",
+      "title": "ICMR STW - Ophthalmology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726569102_ophthalmology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726569102_ophthalmology_all.pdf",
+      "sha256": "ae9977b6971828c56ce02722c385137467f13eab7a067b97842c9bdc2ec6bc1f",
+      "file_size_bytes": 1885519,
+      "page_count": 15,
+      "downloaded_at": "2026-12-16T00:42:54.910157+00:00"
+    },
+    {
+      "doc_id": "icmr_a963eeb72d7b",
+      "title": "ICMR STW - Orthopaedics (Paediatric & Infection)",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1728474670_orthopaedics_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1728474670_orthopaedics_all.pdf",
+      "sha256": "a963eeb72d7becf229f1d0c24e5680f749087e89f1582c9b2f69720271383cb1",
+      "file_size_bytes": 1844743,
+      "page_count": 14,
+      "downloaded_at": "2026-12-16T00:42:55.034078+00:00"
+    },
+    {
+      "doc_id": "icmr_c0a78ced94f0",
+      "title": "ICMR STW - Orthopaedics (Trauma & Spine)",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645313_12_orthopaedics_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726645313_12_orthopaedics_all.pdf",
+      "sha256": "c0a78ced94f0d7d47b44810a2b23541f9c32227706a683a4f1bfa5dc899595c9",
+      "file_size_bytes": 4059346,
+      "page_count": 11,
+      "downloaded_at": "2026-12-16T00:42:55.241561+00:00"
+    },
+    {
+      "doc_id": "icmr_04b35e01e904",
+      "title": "ICMR STW - Paediatric Surgery",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726569368_paediatric_surgery_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726569368_paediatric_surgery_all.pdf",
+      "sha256": "04b35e01e904913f71ee76125de0399a79734a093b3c4cfbbdc2770b15948ab4",
+      "file_size_bytes": 2414211,
+      "page_count": 17,
+      "downloaded_at": "2026-12-16T00:42:55.416292+00:00"
+    },
+    {
+      "doc_id": "icmr_f459aff51307",
+      "title": "ICMR STW - Paediatric Tuberculosis",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725964681_paediatric_tuberculosis_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725964681_paediatric_tuberculosis_all.pdf",
+      "sha256": "f459aff5130796ce2f3b3f952e885087e906d5e225f9a4a992c0dc197e1e08f0",
+      "file_size_bytes": 6599597,
+      "page_count": 16,
+      "downloaded_at": "2026-12-16T00:42:55.644144+00:00"
+    },
+    {
+      "doc_id": "icmr_f823e37bfa6b",
+      "title": "ICMR STW - Paediatrics",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952336_paediatrics_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952336_paediatrics_all.pdf",
+      "sha256": "f823e37bfa6bbe2477fceee1587108ecc3b32e828500d177c7e3a2669a60895b",
+      "file_size_bytes": 2126160,
+      "page_count": 17,
+      "downloaded_at": "2026-12-16T00:42:55.804885+00:00"
+    },
+    {
+      "doc_id": "icmr_3911eef08659",
+      "title": "ICMR STW - Pediatric Cardiology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726651145_7_pediatric_cardiology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1726651145_7_pediatric_cardiology_all.pdf",
+      "sha256": "3911eef0865949665a69d91157305e9b7bad6dbd1832c61da7940fe758e4bcef",
+      "file_size_bytes": 2796875,
+      "page_count": 8,
+      "downloaded_at": "2026-12-16T00:42:55.932900+00:00"
+    },
+    {
+      "doc_id": "icmr_1ba5d623f54a",
+      "title": "ICMR STW - Psychiatry",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952331_psychiatry_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952331_psychiatry_all.pdf",
+      "sha256": "1ba5d623f54afa05a66b35968a00732bd16b8d9bd2a83bee6294b93659331332",
+      "file_size_bytes": 4959263,
+      "page_count": 18,
+      "downloaded_at": "2026-12-16T00:42:56.095877+00:00"
+    },
+    {
+      "doc_id": "icmr_f139b8940a2c",
+      "title": "ICMR STW - Pulmonology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952328_pulmonology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1725952328_pulmonology_all.pdf",
+      "sha256": "f139b8940a2c10ad9e08ab26432b67be19feb2e52a9d77ac9a1a60d1667127f5",
+      "file_size_bytes": 3281801,
+      "page_count": 14,
+      "downloaded_at": "2026-12-16T00:42:56.313052+00:00"
+    },
+    {
+      "doc_id": "icmr_109adc1d3ba5",
+      "title": "ICMR STW - Urology",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768800256_urology_all.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1768800256_urology_all.pdf",
+      "sha256": "109adc1d3ba5654951a8f7a7ed942cec22867246d5ce764fe16ab16a4d54432a",
+      "file_size_bytes": 2385214,
+      "page_count": 15,
+      "downloaded_at": "2026-12-16T00:42:56.431583+00:00"
+    },
+    {
+      "doc_id": "icmr_aaf975a62aa3",
+      "title": "ICMR STW - Tibial Plateau Fractures",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1742815718_tibialplateaufractures.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1742815718_tibialplateaufractures.pdf",
+      "sha256": "aaf975a62aa3f04b87679f6cfaa76f0a9f872fe500da3a3464a7e10ed226972d",
+      "file_size_bytes": 554715,
+      "page_count": 1,
+      "downloaded_at": "2026-12-16T00:42:57.098561+00:00"
+    },
+    {
+      "doc_id": "icmr_75dd6411c85b",
+      "title": "ICMR STW - Male Infertility",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1765885318_maleinfertility2.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/1765885318_maleinfertility2.pdf",
+      "sha256": "75dd6411c85b40c553557f92cc3ff7be3a98b702f94ee9abdd11e0a7288ef5cc",
+      "file_size_bytes": 325752,
+      "page_count": 1,
+      "downloaded_at": "2026-12-16T00:42:57.690128+00:00"
+    },
+    {
+      "doc_id": "icmr_a17b70025de9",
+      "title": "ICMR Consensus Guideline - Breast Cancer",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Breast_Cancer.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/Breast_Cancer.pdf",
+      "sha256": "a17b70025de98015cbdf41edc911eca384fff1aad07eecf6e80266f72b153c77",
+      "file_size_bytes": 6157744,
+      "page_count": 42,
+      "downloaded_at": "2026-12-16T00:43:04.679536+00:00"
+    },
+    {
+      "doc_id": "icmr_3e1569eed8d0",
+      "title": "ICMR Guideline - Carbapenem-Resistant Organisms",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Diagnosis_and_management_of_CROs.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/Diagnosis_and_management_of_CROs.pdf",
+      "sha256": "3e1569eed8d0989050c65608bca6aa02c107161542d414e6a864e9d19f4f589f",
+      "file_size_bytes": 1681576,
+      "page_count": 24,
+      "downloaded_at": "2026-12-16T00:43:06.683041+00:00"
+    },
+    {
+      "doc_id": "icmr_d2dfa8e147e9",
+      "title": "ICMR Guideline - Management of Type 2 Diabetes",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_GuidelinesType2diabetes2018_0.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/ICMR_GuidelinesType2diabetes2018_0.pdf",
+      "sha256": "d2dfa8e147e9f047bf11ff7b956a20ed67a034bda36cdf8d22ff4ff113d49d57",
+      "file_size_bytes": 10196373,
+      "page_count": 82,
+      "downloaded_at": "2026-12-16T00:43:14.319364+00:00"
+    },
+    {
+      "doc_id": "icmr_f46289a1d975",
+      "title": "ICMR Guideline - Management of Type 1 Diabetes",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_Guidelines_for_Management_of_Type_1_Diabetes.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/ICMR_Guidelines_for_Management_of_Type_1_Diabetes.pdf",
+      "sha256": "f46289a1d9755ba570a6ac95d39acbb69b0d8ffaf72d42597aedb6423c433c6c",
+      "file_size_bytes": 12885283,
+      "page_count": 173,
+      "downloaded_at": "2026-12-16T00:43:20.389536+00:00"
+    },
+    {
+      "doc_id": "icmr_62be360e80d9",
+      "title": "ICMR Guideline - Obstructive Sleep Apnoea (INOSA)",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/INOSA_english.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/INOSA_english.pdf",
+      "sha256": "62be360e80d9de9325c89f59dcd63f412d0ecf887d5cf802426209cb33ca83bf",
+      "file_size_bytes": 352508,
+      "page_count": 14,
+      "downloaded_at": "2026-12-16T00:43:20.667217+00:00"
+    },
+    {
+      "doc_id": "icmr_675b441700f0",
+      "title": "ICMR Consensus Guideline - Myelodysplastic Syndrome",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/MSS_Myelodysplastic_Syndrome_MDS.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/MSS_Myelodysplastic_Syndrome_MDS.pdf",
+      "sha256": "675b441700f07123528c03b11af450fc91300a349935f47a3001ebce304dff34",
+      "file_size_bytes": 6373083,
+      "page_count": 68,
+      "downloaded_at": "2026-12-16T00:43:23.629930+00:00"
+    },
+    {
+      "doc_id": "icmr_4a72af4abcaf",
+      "title": "ICMR Consensus Guideline - Ovarian Cancer",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Ovarian_Cancer.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/Ovarian_Cancer.pdf",
+      "sha256": "4a72af4abcafb5d689b6306a4ddc8016a4ac5c31d2b30597d6c7311e782ec7c4",
+      "file_size_bytes": 4681095,
+      "page_count": 68,
+      "downloaded_at": "2026-12-16T00:43:25.563911+00:00"
+    },
+    {
+      "doc_id": "icmr_9bc0c95380e7",
+      "title": "ICMR Consensus Guideline - Prostate Cancer",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Prostate_Cancer_Consensus_Doc.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/Prostate_Cancer_Consensus_Doc.pdf",
+      "sha256": "9bc0c95380e746dd5dbfb10ef2e4fdccfdf084c5955798f0b09951fe8c7c9924",
+      "file_size_bytes": 12239556,
+      "page_count": 67,
+      "downloaded_at": "2026-12-16T00:43:33.044594+00:00"
+    },
+    {
+      "doc_id": "icmr_3830c422bc2b",
+      "title": "ICMR Consensus Guideline - Uterine Cancer",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Uterine_Cancer.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/Uterine_Cancer.pdf",
+      "sha256": "3830c422bc2b067d02b5eb476601126710d45471b5a754fc9fc15d17e4f4b56d",
+      "file_size_bytes": 4152315,
+      "page_count": 40,
+      "downloaded_at": "2026-12-16T00:43:34.948692+00:00"
+    },
+    {
+      "doc_id": "icmr_c73123158c6c",
+      "title": "ICMR Guideline - Candida auris Infection",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/candida_Auris.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/candida_Auris.pdf",
+      "sha256": "c73123158c6ceb9ed8e907e75ee5ffafd202cb4d916e7e552e59345aa0e57196",
+      "file_size_bytes": 251002,
+      "page_count": 5,
+      "downloaded_at": "2026-12-16T00:43:35.213137+00:00"
+    },
+    {
+      "doc_id": "icmr_00254202bc1b",
+      "title": "ICMR Guideline - Antimicrobial Use in Common Syndromes (2022)",
+      "source_url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/treatment_amr_2022.pdf",
+      "local_path": "/mnt/sda1/imcr-graph-rag/data/raw_pdfs/treatment_amr_2022.pdf",
+      "sha256": "00254202bc1b96caa87a26d69f3fe7ba1f8ca0c607467d87bce4b38df7f987e4",
+      "file_size_bytes": 434340,
+      "page_count": 1,
+      "downloaded_at": "2026-12-16T00:43:35.746793+00:00"
     }
   ],
-  "total_nodes": 14199,
-  "total_relationships": 14693,
+  "total_nodes": 22171,
+  "total_relationships": 26246,
   "node_counts_by_label": {
-    "Guideline": 91,
-    "Condition": 91,
-    "ClinicalRule": 6984,
-    "Symptom": 2643,
-    "Investigation": 1626,
-    "Procedure": 1009,
-    "RedFlag": 576,
-    "ReferralCriterion": 348,
+    "Guideline": 256,
+    "ClinicalRule": 14740,
+    "Condition": 301,
     "CareLevel": 3,
-    "Drug": 341,
-    "Dose": 487
+    "Symptom": 2472,
+    "Investigation": 2232,
+    "RedFlag": 468,
+    "ReferralCriterion": 267,
+    "Drug": 292,
+    "Dose": 449,
+    "Procedure": 691
   },
   "relationship_counts_by_type": {
-    "COVERS_CONDITION": 91,
-    "HAS_RECOMMENDATION": 7291,
-    "HAS_SYMPTOM": 2747,
-    "REQUIRES_INVESTIGATION": 1674,
-    "REQUIRES_PROCEDURE": 1056,
-    "HAS_RED_FLAG": 590,
-    "HAS_REFERRAL_CRITERION": 350,
-    "MANAGED_AT_CARE_LEVEL": 55,
-    "TREATED_WITH": 352,
-    "HAS_DOSE": 487
+    "HAS_RECOMMENDATION": 14691,
+    "COVERS_CONDITION": 595,
+    "MANAGED_AT_CARE_LEVEL": 152,
+    "HAS_SYMPTOM": 2550,
+    "REQUIRES_INVESTIGATION": 2288,
+    "HAS_RED_FLAG": 480,
+    "HAS_REFERRAL_CRITERION": 280,
+    "TREATED_WITH": 649,
+    "HAS_DOSE": 449,
+    "REFERRED_TO_CARE_LEVEL": 3,
+    "LEADS_TO": 3417,
+    "REQUIRES_PROCEDURE": 692
   },
-  "snapshot_checksum": "bb84f21edf260bd8e147d85296a1a6d6852b4ffd335294320c9b85e9187f9217",
+  "snapshot_checksum": "3dbf31c5188b0b1d5429bb9b535f5d7210755e8691ba4d39e713b4e63b742c70",
   "validation_passed": true,
   "validation_errors": []
 }

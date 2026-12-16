@@ -8,6 +8,7 @@ async function getJson(path) {
 
 export const api = {
   status: () => getJson("/pipelines/status"),
+  graphStats: () => getJson("/graph/stats"),
   evalReport: () => getJson("/eval/report"),
   manifest: () => getJson("/kg/manifest"),
   ask: async (question) => {

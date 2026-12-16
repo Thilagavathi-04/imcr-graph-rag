@@ -3,6 +3,20 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.2.0] - 2026-12-16
+### Added
+- `[build-system]` and `[tool.setuptools.packages.find]` in `backend/pyproject.toml` so `shared`, `ingestion_pipeline`, `qa_pipeline`, and `evaluation_pipeline` install cleanly without `PYTHONPATH` overrides.
+- Shared `:Entity(node_id)` uniqueness constraint (`backend/shared/neo4j_client.py`), `--from-snapshot` CLI flag (`backend/ingestion_pipeline/run_ingestion.py`), and `scripts/load_snapshot.py` for fast bulk loading of tracked `snapshots/kg_v1.0/nodes.jsonl` and `relationships.jsonl`.
+- Vector-coordinate box-to-box flowchart `LEADS_TO` edge extraction (`3,417` edges) in `backend/ingestion_pipeline/step2_extraction.py` and `step4_entity_extraction.py`, plus `REFERRED_TO_CARE_LEVEL` edges.
+- `scripts/record_demo.py` and live browser walkthrough video `docs/icmr_graph_qa_demo.mp4` (`<= 2 minutes`).
+
+### Changed
+- Deduplicated overlapping compendium vs single-topic PDFs in `backend/ingestion_pipeline/step1_discovery.py` and expanded the official ICMR corpus to 41 non-overlapping PDFs (681 normalized clinical pages), yielding **22,171 unique clinical nodes** and **26,246 relationships** (`validation_passed: true`).
+- Eliminated 1:1 `Guideline`/`Condition` duplication and applied strict pre-graph filtering for front-matter pages, publication dates, garbled font encodings, bibliographic citations, sentence fragments, and non-drug phrases before node creation (`backend/shared/text_utils.py`, `step3_normalization.py`, `step4_entity_extraction.py`, `step5_resolution.py`).
+- Replaced unranked substring boost with clinical specificity ranking and page-scoped 1–2 hop subgraph expansion (`backend/qa_pipeline/step2_graph_retrieval.py`), plus strict concept-coverage & title-concept out-of-scope refusal (`step3_evidence_assembly.py`).
+- Upgraded `backend/evaluation_pipeline/metrics.py` and `dataset.json` (38 questions: 30 clinical + 8 adversarial out-of-scope) to score strict primary guideline condition accuracy (`93.3%`), cited page relevance (`93.3%`), and out-of-scope refusal accuracy (`100.0%`, 8/8).
+- Installed `libgl1`, `libglib2.0-0`, and `libgomp1` in `backend/Dockerfile`, and wired `frontend/src/sections/GraphSection.jsx` to live Neo4j `/graph/stats`.
+
 ## [1.1.2] - 2026-12-16
 ### Changed
 - Removed the Source documents table from `frontend/src/sections/GraphSection.jsx` to keep the Knowledge Graph section concise and focused on snapshot stats and node/relationship distributions.

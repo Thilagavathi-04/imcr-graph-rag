@@ -19,6 +19,7 @@ _CATEGORY_LABELS = {
     "REQUIRES_PROCEDURE": "Procedures & interventions",
     "HAS_REFERRAL_CRITERION": "When to refer",
     "MANAGED_AT_CARE_LEVEL": "Level of care",
+    "LEADS_TO": "Workflow pathway",
     "HAS_RECOMMENDATION": "Key recommendations",
 }
 
@@ -31,6 +32,7 @@ _DEFAULT_ORDER = [
     "HAS_RED_FLAG",
     "HAS_REFERRAL_CRITERION",
     "MANAGED_AT_CARE_LEVEL",
+    "LEADS_TO",
     "HAS_RECOMMENDATION",
 ]
 
@@ -40,7 +42,7 @@ _INTENT_PRIORITY = {
     "red_flags": ["HAS_RED_FLAG", "HAS_REFERRAL_CRITERION", "MANAGED_AT_CARE_LEVEL"],
     "referral_care_level": ["HAS_REFERRAL_CRITERION", "MANAGED_AT_CARE_LEVEL", "HAS_RED_FLAG"],
     "symptoms": ["HAS_SYMPTOM", "HAS_RED_FLAG"],
-    "procedures": ["REQUIRES_PROCEDURE", "HAS_RECOMMENDATION"],
+    "procedures": ["REQUIRES_PROCEDURE", "LEADS_TO", "HAS_RECOMMENDATION"],
 }
 
 MAX_SECTIONS = 4

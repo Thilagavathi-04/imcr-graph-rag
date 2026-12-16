@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
 from shared.schemas import Citation, GraphEdgeView
-from qa_pipeline.step1_question_understanding import GENERIC_MODIFIERS, ParsedQuestion
+from qa_pipeline.step1_question_understanding import ParsedQuestion
 
 
 @dataclass
@@ -20,6 +21,12 @@ class AssembledEvidence:
     top_score: float = 0.0
 
 
+def _word_in_blob(term: str, blob: str) -> bool:
+    if not term or not blob:
+        return False
+    return bool(re.search(rf"\b{re.escape(term)}\b", blob))
+
+
 def assemble_evidence(
     parsed: ParsedQuestion,
     retrieval: dict[str, Any],
@@ -27,68 +34,76 @@ def assemble_evidence(
     seed_nodes = retrieval.get("seed_nodes", [])
     edges = retrieval.get("subgraph_edges", [])
 
-    if not seed_nodes:
+    if not seed_nodes or not parsed.concept_groups:
         return AssembledEvidence(
             sufficient=False,
-            refusal_reason="No matching clinical entities or guidelines were found in the ICMR Knowledge Graph for this question.",
+            refusal_reason=(
+                "No matching clinical condition, medication, or guideline was found in the "
+                "official ICMR Knowledge Graph for this question."
+            ),
         )
 
     top_score = float(seed_nodes[0].get("score", 0.0))
 
-    # Core subject terms (excluding generic clinical modifiers like "disease", "acute", "protocol")
-    core_terms = [
-        t for t in parsed.expanded_terms
-        if t not in GENERIC_MODIFIERS and len(t) >= 2
-    ]
-    if not core_terms:
-        core_terms = parsed.expanded_terms
+    # Build strict scope evidence blob ONLY from top-ranked seed nodes & their page-scoped edges
+    scope_blob = " ".join(
+        [
+            f"{n.get('name', '')} {n.get('canonical_name', '')} {n.get('guideline_name', '')} "
+            f"{' '.join(n.get('aliases') or [])} {n.get('description', '')}"
+            for n in seed_nodes[:3]
+        ]
+        + [
+            f"{e.get('source', '')} {e.get('target', '')} {e.get('guideline_name', '')}"
+            for e in edges[:60]
+        ]
+    ).lower()
 
-    # Check lexical/clinical term overlap against top retrieved Guideline / Condition / seed nodes
-    top_haystack = " ".join(
-        f"{n.get('name', '')} {n.get('guideline_name', '')} {n.get('description', '')}".lower()
-        for n in seed_nodes[:5]
+    # Check how many distinct specific clinical concepts in the question are genuinely covered
+    matched_groups = 0
+    unmatched_concepts: list[str] = []
+    for group in parsed.concept_groups:
+        if any(_word_in_blob(cand.lower(), scope_blob) for cand in group):
+            matched_groups += 1
+        else:
+            unmatched_concepts.append(group[0])
+
+    coverage_ratio = matched_groups / len(parsed.concept_groups)
+
+    # Strict refusal gating:
+    # - Must have strong specificity score (>= 5.0)
+    # - Must cover >= 65% of specific clinical concepts (so 1-of-2 or 1-of-3 accidental word overlaps
+    #   like "ivermectin" in "veterinary ivermectin for cattle" or "radiation" in "NASA radiation sickness"
+    #   or "encephalitis" in "Japanese encephalitis traveller vaccine" are deterministically refused!)
+    # Also verify that at least one specific concept matches the top Guideline/Condition title or aliases
+    # (prevents tangential differential-diagnosis mentions like "history of dog bite/rabies" on an AES page
+    # from answering an out-of-scope rabies PEP vaccine question!)
+    title_blob = " ".join(
+        f"{n.get('guideline_name', '')} {n.get('canonical_name', '')} {' '.join(n.get('aliases') or [])}"
+        for n in seed_nodes[:4]
+        if n.get("label") in ("Condition", "Guideline")
+    ).lower()
+    if not title_blob:
+        title_blob = " ".join(f"{n.get('guideline_name', '')}" for n in seed_nodes[:2]).lower()
+
+    title_concept_hits = sum(
+        1 for group in parsed.concept_groups
+        if any(_word_in_blob(cand.lower(), title_blob) for cand in group)
     )
-    matched_core = [t for t in core_terms if t in top_haystack]
 
-    # Also check if any key_term (excluding generic modifiers) is a specific named entity
-    # that has zero presence in top_haystack when score is weak
-    core_key_terms = [t for t in parsed.key_terms if t not in GENERIC_MODIFIERS]
-
-    if top_score < 1.2 or len(matched_core) == 0:
+    if top_score < 5.0 or matched_groups == 0 or coverage_ratio < 0.65 or title_concept_hits == 0:
+        missing_str = ", ".join(unmatched_concepts[:3])
+        reason = (
+            f"The official ICMR guidelines in this knowledge graph do not cover: {missing_str}."
+            if missing_str
+            else "The retrieved ICMR sources do not contain direct clinical evidence for this query."
+        )
         return AssembledEvidence(
             sufficient=False,
-            refusal_reason=(
-                "The retrieved ICMR Standard Treatment Workflow sources do not contain sufficient "
-                "direct evidence to answer this question reliably."
-            ),
+            refusal_reason=reason,
             top_score=top_score,
         )
 
-    # Check core key-term coverage ratio (prevents 1-word accidental matches on out-of-scope queries)
-    core_key_hits = sum(
-        1 for kt in core_key_terms
-        if kt in top_haystack or any(exp in top_haystack for exp in parsed.expanded_terms if exp != kt and kt in parsed.key_terms)
-    )
-    # Direct per-key-term match including its abbreviation/synonym expansions
-    from shared.text_utils import CLINICAL_ABBREVIATIONS
-    matched_key_count = 0
-    for kt in core_key_terms:
-        candidates = [kt] + CLINICAL_ABBREVIATIONS.get(kt, [])
-        if any(c in top_haystack for c in candidates):
-            matched_key_count += 1
-
-    coverage_ratio = (matched_key_count / len(core_key_terms)) if core_key_terms else 1.0
-    if coverage_ratio < 0.45:
-        return AssembledEvidence(
-            sufficient=False,
-            refusal_reason=(
-                "The retrieved ICMR Standard Treatment Workflow sources do not cover all core "
-                "clinical concepts in this question."
-            ),
-            top_score=top_score,
-        )
-
-    # Deduplicate guidelines, citations, and graph paths
+    # Assemble deduplicated guidelines, page-scoped citations, and graph paths
     guidelines_seen: set[str] = set()
     matched_guidelines: list[str] = []
     citations_map: dict[tuple[str, str, int], Citation] = {}
@@ -96,17 +111,22 @@ def assemble_evidence(
     facts_by_category: dict[str, list[str]] = defaultdict(list)
     structured_facts: dict[str, list[dict]] = defaultdict(list)
 
+    top_scopes = {(sc["doc"], int(sc["page"])) for sc in retrieval.get("top_scopes", [])}
+
     for n in seed_nodes:
+        skey = (n.get("source_document", ""), int(n.get("source_page", 1)))
+        if top_scopes and skey not in top_scopes:
+            continue
         gname = n.get("guideline_name", "")
         if gname and gname not in guidelines_seen:
             guidelines_seen.add(gname)
             matched_guidelines.append(gname)
-        ckey = (gname, n.get("source_document", ""), int(n.get("source_page", 1)))
+        ckey = (gname, skey[0], skey[1])
         if ckey not in citations_map and gname:
             citations_map[ckey] = Citation(
                 guideline_name=gname,
-                source_document=n.get("source_document", ""),
-                page=int(n.get("source_page", 1)),
+                source_document=skey[0],
+                page=skey[1],
                 source_url=n.get("source_url", ""),
                 snippet=(n.get("description") or n.get("name") or "")[:200],
             )
@@ -119,7 +139,12 @@ def assemble_evidence(
         seen_edges.add(ekey)
 
         gname = e.get("guideline_name", "")
+        doc_name = e.get("source_document", "")
         page = int(e.get("page", 1))
+        if gname and gname not in guidelines_seen:
+            guidelines_seen.add(gname)
+            matched_guidelines.append(gname)
+
         graph_paths.append(
             GraphEdgeView(
                 source=e["source"],
@@ -132,23 +157,28 @@ def assemble_evidence(
             )
         )
 
-        ckey = (gname, e.get("source_document", ""), page)
+        ckey = (gname, doc_name, page)
         if ckey not in citations_map and gname:
             citations_map[ckey] = Citation(
                 guideline_name=gname,
-                source_document=e.get("source_document", ""),
+                source_document=doc_name,
                 page=page,
                 source_url=e.get("source_url", ""),
                 snippet=(e.get("evidence_text") or e["target"])[:200],
             )
 
         rel_type = e["relationship"]
-        fact_line = f"{e['target']} [{gname}, p. {page}]"
+        display_fact = (
+            f"{e['source']} → {e['target']}"
+            if rel_type == "LEADS_TO"
+            else e["target"]
+        )
+        fact_line = f"{display_fact} [{gname}, p. {page}]"
         if fact_line not in facts_by_category[rel_type]:
             facts_by_category[rel_type].append(fact_line)
             structured_facts[rel_type].append(
                 {
-                    "text": e["target"],
+                    "text": display_fact,
                     "citation_key": ckey,
                 }
             )
@@ -157,7 +187,7 @@ def assemble_evidence(
         sufficient=True,
         matched_guidelines=matched_guidelines[:5],
         citations=list(citations_map.values()),
-        graph_paths=graph_paths[:30],
+        graph_paths=graph_paths[:35],
         facts_by_category=dict(facts_by_category),
         structured_facts=dict(structured_facts),
         top_score=top_score,

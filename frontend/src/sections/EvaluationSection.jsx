@@ -67,7 +67,7 @@ export default function EvaluationSection() {
                       <td className="mono">{r.qid}</td>
                       <td>{r.question}</td>
                       <td><span className="tag">{r.expected_refusal ? "Out of scope" : "Answerable"}</span></td>
-                      <td className="muted small">{r.actual_refusal ? "Refused" : r.matched_guidelines?.[0] || "—"}</td>
+                      <td className="muted small">{r.actual_refusal ? "Refused" : r.primary_guideline || r.matched_guidelines?.[0] || "—"}</td>
                       <td><span className={`result ${passed(r) ? "pass" : "fail"}`}>{passed(r) ? "Pass" : "Fail"}</span></td>
                     </tr>
                   ))}

@@ -3,7 +3,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from typing import Any, Iterator
 
-from neo4j import GraphDatabase, Driver, Session
+from neo4j import Driver, GraphDatabase, Session
 
 from shared.config import settings
 from shared.schemas import EntityLabel
@@ -47,8 +47,21 @@ class Neo4jClient:
         return True
 
     def setup_schema(self) -> None:
-        """Create uniqueness constraints and fulltext indexes."""
+        """Create shared :Entity uniqueness constraint, per-label indexes, and fulltext index."""
         with self.session() as sess:
+            existing_constraints = {
+                r["name"] for r in sess.run("SHOW CONSTRAINTS YIELD name").data()
+            }
+            existing_indexes = {
+                r["name"] for r in sess.run("SHOW INDEXES YIELD name").data()
+            }
+            if "entity_node_id" in existing_constraints and "entity_fulltext" in existing_indexes:
+                return
+
+            sess.run(
+                "CREATE CONSTRAINT entity_node_id IF NOT EXISTS "
+                "FOR (n:Entity) REQUIRE n.node_id IS UNIQUE"
+            )
             for label in EntityLabel:
                 sess.run(
                     f"CREATE CONSTRAINT IF NOT EXISTS FOR (n:`{label.value}`) REQUIRE n.node_id IS UNIQUE"
@@ -70,6 +83,7 @@ class Neo4jClient:
         with self.session() as sess:
             node_rows = sess.run(
                 "MATCH (n) UNWIND labels(n) AS label "
+                "WITH label, n WHERE label <> 'Entity' "
                 "RETURN label, count(n) AS count ORDER BY count DESC"
             ).data()
             rel_rows = sess.run(

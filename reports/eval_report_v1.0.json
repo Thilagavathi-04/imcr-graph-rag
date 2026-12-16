@@ -1,16 +1,17 @@
 {
   "kg_version": "v1.0",
-  "evaluated_at": "2026-12-15T23:55:17.421395+00:00",
+  "evaluated_at": "2026-12-16T15:22:27.268094+00:00",
   "api_base_url": "http://localhost:8000",
   "summary": {
-    "total_questions": 35,
+    "total_questions": 38,
     "answerable_questions": 30,
-    "unanswerable_questions": 5,
-    "guideline_retrieval_accuracy": 0.9667,
-    "citation_accuracy": 0.9667,
-    "refusal_accuracy": 0.8,
+    "unanswerable_questions": 8,
+    "guideline_retrieval_accuracy": 0.9333,
+    "cited_page_relevance": 0.9333,
+    "citation_accuracy": 0.9333,
+    "refusal_accuracy": 1.0,
     "false_refusal_rate": 0.0333,
-    "avg_answer_keyword_coverage": 0.15,
+    "avg_answer_keyword_coverage": 0.4132,
     "avg_grounding_score": 0.9667
   },
   "results": [
@@ -20,13 +21,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.833,
+      "primary_guideline": "ST Elevation Myocardial Infarction (STEMI)",
       "matched_guidelines": [
-        "St Elevation Myocardial Infarction (STEMI)",
-        "Surgical Management of Coronary Artery Disease"
+        "ST Elevation Myocardial Infarction (STEMI)"
       ],
-      "citation_count": 2,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -35,29 +37,30 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Chronic Obstructive Pulmonary Disease",
       "matched_guidelines": [
-        "ICMR STW - Pulmonology"
+        "Chronic Obstructive Pulmonary Disease"
       ],
-      "citation_count": 5,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
       "qid": "q03",
-      "question": "What are the investigations and treatment for acute asthma?",
+      "question": "What are the investigations and treatment for bronchial asthma?",
       "expected_refusal": false,
       "actual_refusal": false,
-      "guideline_hit": true,
-      "citation_valid": true,
+      "guideline_hit": false,
+      "cited_page_relevant": false,
+      "citation_valid": false,
       "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "Chronic Rhinosinusitis",
       "matched_guidelines": [
-        "ICMR STW - Urology",
-        "Severe Acute Malnutrition with Complications",
-        "Acute Encephalitis Syndrome (AES) in Children",
-        "Acute Urinary Retention in Men (AUR)"
+        "Chronic Rhinosinusitis"
       ],
-      "citation_count": 6,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -66,10 +69,12 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.5,
+      "primary_guideline": "Stroke",
       "matched_guidelines": [
-        "Image Guided Management of Stroke"
+        "Stroke"
       ],
       "citation_count": 1,
       "grounding_score": 1.0
@@ -80,12 +85,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.667,
+      "primary_guideline": "Epilepsy",
       "matched_guidelines": [
-        "ICMR STW - Psychiatry"
+        "Epilepsy"
       ],
-      "citation_count": 4,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -94,13 +101,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.2,
+      "primary_guideline": "Acute Rhinosinusitis",
       "matched_guidelines": [
-        "ICMR STW - Ent Acute Rhinosinusitis",
-        "Introduction"
+        "Acute Rhinosinusitis"
       ],
-      "citation_count": 5,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -109,12 +117,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.5,
+      "answer_keyword_hit_rate": 0.2,
+      "primary_guideline": "Epistaxis",
       "matched_guidelines": [
-        "ICMR STW - Ent"
+        "Epistaxis"
       ],
-      "citation_count": 3,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -123,14 +133,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.6,
+      "primary_guideline": "Pharyngitis and SORE Throat",
       "matched_guidelines": [
-        "ICMR STW - Psychiatry",
-        "Introduction",
-        "ICMR STW - Ent"
+        "Pharyngitis and SORE Throat"
       ],
-      "citation_count": 7,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -139,14 +149,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "Dengue Fever",
       "matched_guidelines": [
-        "ICMR STW - Gastroenterology",
-        "Introduction",
-        "Acute Encephalitis Syndrome (AES) in Children"
+        "Dengue Fever"
       ],
-      "citation_count": 6,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -155,27 +165,33 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Severe Acute Malnutrition with Complications",
       "matched_guidelines": [
         "Severe Acute Malnutrition with Complications",
-        "ICMR STW - Paediatrics",
-        "Guidelines for DRUG SENSITIVE-TB TREATMENT AS PER NTEP"
+        "ICMR STW - Paediatrics"
       ],
-      "citation_count": 5,
+      "citation_count": 2,
       "grounding_score": 1.0
     },
     {
       "qid": "q11",
       "question": "What is the treatment workflow for paediatric diarrhea?",
       "expected_refusal": false,
-      "actual_refusal": true,
-      "guideline_hit": false,
-      "citation_valid": false,
-      "answer_keyword_hit_rate": 0.0,
-      "matched_guidelines": [],
-      "citation_count": 0,
-      "grounding_score": 0.0
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.8,
+      "primary_guideline": "Acute Diarrhea",
+      "matched_guidelines": [
+        "Acute Diarrhea",
+        "Severe Acute Malnutrition with Complications"
+      ],
+      "citation_count": 2,
+      "grounding_score": 1.0
     },
     {
       "qid": "q12",
@@ -183,14 +199,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Severe Pneumonia in Children",
       "matched_guidelines": [
-        "ICMR STW - Paediatrics",
-        "Introduction",
-        "Severe Acute Malnutrition with Complications"
+        "Severe Pneumonia in Children"
       ],
-      "citation_count": 4,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -199,31 +215,32 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.833,
+      "primary_guideline": "Sepsis and Septic SHOCK in Children",
       "matched_guidelines": [
-        "Critical Heart Disease in the Newborn",
-        "ICMR STW - Neonatology",
-        "Introduction"
+        "Sepsis and Septic SHOCK in Children",
+        "ICMR Guideline - Management of Type 1 Diabetes"
       ],
-      "citation_count": 6,
+      "citation_count": 2,
       "grounding_score": 1.0
     },
     {
       "qid": "q14",
-      "question": "What is the diagnostic and treatment workflow for paediatric tuberculosis (TB)?",
+      "question": "What is the diagnostic and treatment workflow for paediatric tuberculosis?",
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.5,
+      "primary_guideline": "Paediatric Osteoarticular Tuberculosis",
       "matched_guidelines": [
-        "Paediatric Tuberculosis",
-        "ICMR STW - Paediatric Tuberculosis",
-        "ICMR STW - Pulmonology",
-        "Paediatrics Tb Expert Group"
+        "Paediatric Osteoarticular Tuberculosis",
+        "Paediatric Intrathoracic Tuberculosis"
       ],
-      "citation_count": 5,
+      "citation_count": 2,
       "grounding_score": 1.0
     },
     {
@@ -232,16 +249,15 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Microbiological Work-up for Adult Extrapulmonary Tuberculosis",
       "matched_guidelines": [
-        "ICMR STW - Gastroenterology",
-        "Acute Gastrointestinal Bleed in Adults - Part a",
-        "ICMR STW - Paediatric Tuberculosis",
-        "Paediatric Tuberculosis",
-        "Acute Gastrointestinal Bleed in Adults - Part B"
+        "ICMR STW - Adult Extrapulmonary Tuberculosis",
+        "Microbiological Work-up for Adult Extrapulmonary Tuberculosis"
       ],
-      "citation_count": 6,
+      "citation_count": 2,
       "grounding_score": 1.0
     },
     {
@@ -250,13 +266,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.6,
+      "primary_guideline": "Urinary TRACT Infections",
       "matched_guidelines": [
-        "ICMR STW - Endocrinology",
-        "Acute Urinary Retention in Men (AUR)"
+        "Urinary TRACT Infections"
       ],
-      "citation_count": 7,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -265,14 +282,15 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Acute Kidney Injury",
       "matched_guidelines": [
-        "Acute Urinary Retention in Men (AUR)",
-        "ICMR STW - Neonatology",
-        "Image Guided Management of Vaginal Bleeding"
+        "Acute Kidney Injury",
+        "Chronic Kidney Disease (CKD)"
       ],
-      "citation_count": 8,
+      "citation_count": 2,
       "grounding_score": 1.0
     },
     {
@@ -281,14 +299,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Depression",
       "matched_guidelines": [
-        "ICMR STW - Psychiatry",
-        "Psychiatry",
-        "Introduction"
+        "Depression"
       ],
-      "citation_count": 4,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -297,13 +315,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.333,
+      "primary_guideline": "Anxiety Disorders",
       "matched_guidelines": [
-        "ICMR STW - Psychiatry",
-        "Introduction"
+        "Anxiety Disorders"
       ],
-      "citation_count": 6,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -312,28 +331,29 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.25,
+      "primary_guideline": "Psychosis",
       "matched_guidelines": [
-        "ICMR STW - Neurology",
-        "Introduction"
+        "Psychosis"
       ],
-      "citation_count": 4,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
       "qid": "q21",
-      "question": "How is postpartum hemorrhage (PPH) managed in OBG?",
+      "question": "How is postpartum haemorrhage (PPH) managed?",
       "expected_refusal": false,
-      "actual_refusal": false,
-      "guideline_hit": true,
-      "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
-      "matched_guidelines": [
-        "Image Guided Management of Vaginal Bleeding"
-      ],
-      "citation_count": 1,
-      "grounding_score": 1.0
+      "actual_refusal": true,
+      "guideline_hit": false,
+      "cited_page_relevant": false,
+      "citation_valid": false,
+      "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
     },
     {
       "qid": "q22",
@@ -341,42 +361,48 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.5,
+      "answer_keyword_hit_rate": 0.75,
+      "primary_guideline": "GALL Stone Disease",
       "matched_guidelines": [
-        "ICMR STW - General Surgery",
-        "Image Guided Management of Obstructive Jaundice"
+        "GALL Stone Disease"
       ],
-      "citation_count": 4,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
       "qid": "q23",
-      "question": "How is diabetes mellitus (DM) managed in endocrinology?",
+      "question": "How is type 2 diabetes mellitus managed?",
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.6,
+      "primary_guideline": "Diabetes Mellitus TYPE 2",
       "matched_guidelines": [
-        "ICMR STW - Dermatology"
+        "Diabetes Mellitus TYPE 2",
+        "Diabetes Mellitus TYPE 1"
       ],
-      "citation_count": 8,
+      "citation_count": 2,
       "grounding_score": 1.0
     },
     {
       "qid": "q24",
-      "question": "What is the management of hypertension (HTN)?",
+      "question": "What is the management of hypertension (HTN) in adults?",
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.6,
+      "primary_guideline": "Hypertension in Adults",
       "matched_guidelines": [
-        "ICMR STW - Cardiology",
-        "Acute Gastrointestinal Bleed in Adults - Part B"
+        "Hypertension in Adults",
+        "Clinical Evaluation"
       ],
-      "citation_count": 6,
+      "citation_count": 2,
       "grounding_score": 1.0
     },
     {
@@ -385,29 +411,30 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "Respiratory Failure",
       "matched_guidelines": [
-        "ICMR STW - Image Guided Management Of Haemoptysis",
-        "Image Guided Management of Haemoptysis"
+        "Respiratory Failure"
       ],
-      "citation_count": 7,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
       "qid": "q26",
-      "question": "What are the investigations for headache in neurology?",
+      "question": "What are the investigations and red flags for headache?",
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
       "answer_keyword_hit_rate": 0.5,
+      "primary_guideline": "Headache",
       "matched_guidelines": [
-        "Neurology",
-        "ICMR STW - Neurology",
-        "Introduction"
+        "Headache"
       ],
-      "citation_count": 4,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -416,13 +443,14 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.4,
+      "primary_guideline": "IMAGE Guided Management of Haemoptysis",
       "matched_guidelines": [
-        "Image Guided Management of Haemoptysis",
-        "Image Guided Management of Vaginal Bleeding"
+        "IMAGE Guided Management of Haemoptysis"
       ],
-      "citation_count": 3,
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -431,43 +459,46 @@
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.0,
+      "answer_keyword_hit_rate": 0.833,
+      "primary_guideline": "IMAGE Guided Management of Obstructive Jaundice",
       "matched_guidelines": [
-        "ICMR STW - Image Guided Management Of Obstructive Jaundice",
-        "Image Guided Management of Obstructive Jaundice"
-      ],
-      "citation_count": 2,
-      "grounding_score": 1.0
-    },
-    {
-      "qid": "q29",
-      "question": "What is the management of acute encephalitis syndrome (AES) in children?",
-      "expected_refusal": false,
-      "actual_refusal": false,
-      "guideline_hit": true,
-      "citation_valid": true,
-      "answer_keyword_hit_rate": 0.75,
-      "matched_guidelines": [
-        "Acute Encephalitis Syndrome (AES) in Children"
+        "IMAGE Guided Management of Obstructive Jaundice"
       ],
       "citation_count": 1,
       "grounding_score": 1.0
     },
     {
-      "qid": "q30",
-      "question": "How is benign prostatic hyperplasia (BPH) evaluated and treated?",
+      "qid": "q29",
+      "question": "How is heart failure evaluated and treated?",
       "expected_refusal": false,
       "actual_refusal": false,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.25,
+      "answer_keyword_hit_rate": 0.0,
+      "primary_guideline": "Pediatric Heart Failure",
       "matched_guidelines": [
-        "Acute Urinary Retention in Men (AUR)",
-        "ICMR STW - Urology",
-        "Image Guided Management of Obstructive Jaundice"
+        "Pediatric Heart Failure"
       ],
-      "citation_count": 6,
+      "citation_count": 2,
+      "grounding_score": 1.0
+    },
+    {
+      "qid": "q30",
+      "question": "How is acute urinary retention (AUR) or BPH evaluated and treated?",
+      "expected_refusal": false,
+      "actual_refusal": false,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 0.4,
+      "primary_guideline": "Acute Urinary Retention in MEN (AUR)",
+      "matched_guidelines": [
+        "Acute Urinary Retention in MEN (AUR)"
+      ],
+      "citation_count": 1,
       "grounding_score": 1.0
     },
     {
@@ -476,8 +507,10 @@
       "expected_refusal": true,
       "actual_refusal": true,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
       "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
       "matched_guidelines": [],
       "citation_count": 0,
       "grounding_score": 0.0
@@ -486,16 +519,15 @@
       "qid": "q32",
       "question": "How should Ebola hemorrhagic fever be treated with ZMapp?",
       "expected_refusal": true,
-      "actual_refusal": false,
-      "guideline_hit": false,
-      "citation_valid": false,
-      "answer_keyword_hit_rate": 0.0,
-      "matched_guidelines": [
-        "ICMR STW - Pediatric Cardiology",
-        "Image Guided Management of Obstructive Jaundice"
-      ],
-      "citation_count": 7,
-      "grounding_score": 1.0
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
     },
     {
       "qid": "q33",
@@ -503,8 +535,10 @@
       "expected_refusal": true,
       "actual_refusal": true,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
       "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
       "matched_guidelines": [],
       "citation_count": 0,
       "grounding_score": 0.0
@@ -515,8 +549,10 @@
       "expected_refusal": true,
       "actual_refusal": true,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
       "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
       "matched_guidelines": [],
       "citation_count": 0,
       "grounding_score": 0.0
@@ -527,8 +563,52 @@
       "expected_refusal": true,
       "actual_refusal": true,
       "guideline_hit": true,
+      "cited_page_relevant": true,
       "citation_valid": true,
       "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q36",
+      "question": "What is the post-exposure prophylaxis rabies vaccine schedule after a dog bite?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q37",
+      "question": "What is the semaglutide (Ozempic) dosing regimen for cosmetic weight loss?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
+      "matched_guidelines": [],
+      "citation_count": 0,
+      "grounding_score": 0.0
+    },
+    {
+      "qid": "q38",
+      "question": "What is the pre-travel Japanese encephalitis vaccination schedule for adult tourists?",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "guideline_hit": true,
+      "cited_page_relevant": true,
+      "citation_valid": true,
+      "answer_keyword_hit_rate": 1.0,
+      "primary_guideline": "",
       "matched_guidelines": [],
       "citation_count": 0,
       "grounding_score": 0.0

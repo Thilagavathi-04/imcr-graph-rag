@@ -46,22 +46,23 @@ def run_evaluation(
         "",
         f"- **Evaluated At:** {report['evaluated_at']}",
         f"- **Total Questions:** {summary['total_questions']} ({summary['answerable_questions']} answerable, {summary['unanswerable_questions']} out-of-scope)",
-        f"- **Guideline Retrieval Accuracy:** {summary['guideline_retrieval_accuracy'] * 100:.1f}%",
-        f"- **Citation Accuracy:** {summary['citation_accuracy'] * 100:.1f}%",
-        f"- **Refusal Accuracy:** {summary['refusal_accuracy'] * 100:.1f}%",
+        f"- **Primary Guideline Condition Accuracy:** {summary['guideline_retrieval_accuracy'] * 100:.1f}%",
+        f"- **Cited Page Relevance:** {summary['cited_page_relevance'] * 100:.1f}%",
+        f"- **Citation Provenance & Relevance Accuracy:** {summary['citation_accuracy'] * 100:.1f}%",
+        f"- **Out-of-Scope Refusal Accuracy:** {summary['refusal_accuracy'] * 100:.1f}%",
         f"- **False Refusal Rate:** {summary['false_refusal_rate'] * 100:.1f}%",
         f"- **Avg Answer Keyword Coverage:** {summary['avg_answer_keyword_coverage'] * 100:.1f}%",
         f"- **Avg Grounding Score:** {summary['avg_grounding_score']:.3f}",
         "",
         "## Per-Question Results",
         "",
-        "| ID | Refusal Expected | Actual Refusal | Guideline Hit | Citation Valid | Matched Guidelines |",
+        "| ID | Refusal Expected | Actual Refusal | Condition Hit | Cited Page Relevant | Primary Guideline |",
         "|---|---|---|---|---|---|",
     ]
     for r in results:
-        mg = ", ".join(r.matched_guidelines[:2]) if r.matched_guidelines else "-"
+        pg = r.primary_guideline or (r.matched_guidelines[0] if r.matched_guidelines else "-")
         md_lines.append(
-            f"| {r.qid} | {r.expected_refusal} | {r.actual_refusal} | {r.guideline_hit} | {r.citation_valid} | {mg} |"
+            f"| {r.qid} | {r.expected_refusal} | {r.actual_refusal} | {r.guideline_hit} | {r.cited_page_relevant} | {pg} |"
         )
     md_out.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 

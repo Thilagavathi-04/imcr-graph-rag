@@ -20,51 +20,67 @@ function BarList({ data }) {
 }
 
 export default function GraphSection() {
+  const [stats, setStats] = useState(null);
   const [manifest, setManifest] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.manifest().then(setManifest).catch((e) => setError(e.message));
+    Promise.all([
+      api.graphStats(),
+      api.manifest().catch(() => null),
+    ])
+      .then(([liveStats, snapManifest]) => {
+        setStats(liveStats);
+        setManifest(snapManifest);
+      })
+      .catch((e) => setError(e.message));
   }, []);
+
+  const totalNodes = stats?.total_nodes ?? manifest?.total_nodes ?? 0;
+  const totalRels = stats?.total_relationships ?? manifest?.total_relationships ?? 0;
+  const nodesByLabel = stats?.nodes_by_label ?? manifest?.node_counts_by_label ?? {};
+  const relsByType = stats?.relationships_by_type ?? manifest?.relationship_counts_by_type ?? {};
 
   return (
     <div className="page">
       <header className="section-bar">
         <div>
           <h1>Knowledge Graph</h1>
-          <p>Versioned snapshot built by the ingestion pipeline</p>
+          <p>Live Neo4j graph counts and versioned snapshot validation</p>
         </div>
         {manifest && <span className="version-chip lg">{manifest.kg_version}</span>}
       </header>
 
       <div className="page-body">
         {error && <div className="notice">{error}</div>}
-        {manifest && (
+        {(stats || manifest) && (
           <>
             <div className="stat-row">
-              <div className="stat"><span className="stat-val">{manifest.total_nodes.toLocaleString()}</span><span className="stat-lbl">Nodes</span></div>
-              <div className="stat"><span className="stat-val">{manifest.total_relationships.toLocaleString()}</span><span className="stat-lbl">Relationships</span></div>
-              <div className="stat"><span className="stat-val">{manifest.source_documents.length}</span><span className="stat-lbl">Source PDFs</span></div>
+              <div className="stat"><span className="stat-val">{totalNodes.toLocaleString()}</span><span className="stat-lbl">Nodes (Neo4j)</span></div>
+              <div className="stat"><span className="stat-val">{totalRels.toLocaleString()}</span><span className="stat-lbl">Relationships (Neo4j)</span></div>
+              <div className="stat"><span className="stat-val">{manifest ? manifest.source_documents.length : "—"}</span><span className="stat-lbl">Source PDFs</span></div>
               <div className="stat">
-                <span className={`stat-val ${manifest.validation_passed ? "ok-text" : "warn-text"}`}>
-                  {manifest.validation_passed ? "Passed" : "Failed"}
+                <span className={`stat-val ${manifest?.validation_passed ? "ok-text" : "warn-text"}`}>
+                  {manifest ? (manifest.validation_passed ? "Passed" : "Failed") : "Live"}
                 </span>
                 <span className="stat-lbl">Validation</span>
               </div>
             </div>
 
-            <p className="muted small">
-              Built {formatDate(manifest.created_at)} · snapshot checksum {manifest.snapshot_checksum.slice(0, 12)}
-            </p>
+            {manifest && (
+              <p className="muted small">
+                Built {formatDate(manifest.created_at)} · snapshot checksum {manifest.snapshot_checksum.slice(0, 12)}
+              </p>
+            )}
 
             <div className="two-col">
               <div className="card">
                 <h3>Nodes by type</h3>
-                <BarList data={manifest.node_counts_by_label} />
+                <BarList data={nodesByLabel} />
               </div>
               <div className="card">
                 <h3>Relationships by type</h3>
-                <BarList data={manifest.relationship_counts_by_type} />
+                <BarList data={relsByType} />
               </div>
             </div>
           </>
