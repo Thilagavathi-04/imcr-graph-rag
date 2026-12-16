@@ -63,5 +63,6 @@ uv run --no-sync --project backend pytest backend/tests/test_pipelines.py -v
 
 ## Documentation & Demo
 - [Architecture & Graph Schema](docs/architecture_and_design.md)
-- [Demo Video (<= 2 min)](docs/icmr_graph_qa_demo.mp4)
+- [Demo Video (<= 3 min, voiceover-paced)](docs/icmr_graph_qa_demo.mp4)
+- **Audit Logs**: Append-only JSONL provenance trail (`GET /audit/logs`, `GET /audit/logs/export`, and the **Audit Logs** UI section)
 - [Changelog](CHANGELOG.md)

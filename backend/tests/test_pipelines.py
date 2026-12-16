@@ -7,6 +7,7 @@ from evaluation_pipeline.metrics import evaluate_single
 from ingestion_pipeline.step5_resolution import resolve_and_deduplicate
 from ingestion_pipeline.step6_validation_and_load import export_versioned_snapshot, validate_graph
 from qa_pipeline.step1_question_understanding import understand_question
+from shared.audit_log import read_audit_logs, record_audit_event
 from shared.schemas import EntityLabel, GraphNode, GraphRelationship, RelationshipType
 from shared.text_utils import (
     canonicalize_entity_name,
@@ -221,3 +222,48 @@ def test_versioning_and_immutable_snapshot_protection():
     # Existing v1.0 snapshot cannot be overwritten without overwrite=True
     with pytest.raises(FileExistsError):
         export_versioned_snapshot([], [], [], kg_version="v1.0", overwrite=False)
+
+
+def test_audit_log_recording_and_filtering(tmp_path: Path):
+    log_file = tmp_path / "audit.jsonl"
+    record_audit_event(
+        event_type="qa_query",
+        kg_version="v1.1",
+        summary="STEMI management -> STEMI (3 citations)",
+        status="success",
+        latency_ms=42.5,
+        details={"question": "STEMI management?"},
+        log_path=log_file,
+    )
+    record_audit_event(
+        event_type="qa_query",
+        kg_version="v1.1",
+        summary="Refused out-of-scope query: Ebola ZMapp",
+        status="refused",
+        latency_ms=18.2,
+        details={"question": "Ebola ZMapp?"},
+        log_path=log_file,
+    )
+    record_audit_event(
+        event_type="kg_version_switch",
+        kg_version="v1.0",
+        summary="Switched active KG from v1.1 to v1.0",
+        status="success",
+        latency_ms=9100.0,
+        log_path=log_file,
+    )
+
+    all_logs = read_audit_logs(log_path=log_file)
+    assert all_logs["total_all"] == 3
+    assert all_logs["counts_by_type"]["qa_query"] == 2
+    assert all_logs["counts_by_type"]["refused"] == 1
+    assert all_logs["counts_by_type"]["kg_version_switch"] == 1
+    assert all_logs["entries"][0]["event_type"] == "kg_version_switch"  # newest first
+
+    refused_only = read_audit_logs(refused_only=True, log_path=log_file)
+    assert refused_only["total"] == 1
+    assert "Ebola" in refused_only["entries"][0]["summary"]
+
+    searched = read_audit_logs(search="stemi", log_path=log_file)
+    assert searched["total"] == 1
+    assert searched["entries"][0]["status"] == "success"

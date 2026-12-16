@@ -16,6 +16,7 @@ data/raw_pdfs/*.pdf
 data/raw_pdfs/manifest_sources.json
 data/extracted/
 data/neo4j/
+data/audit_logs.jsonl
 *.log
 
 # Node

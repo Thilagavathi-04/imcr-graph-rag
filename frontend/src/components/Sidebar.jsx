@@ -1,10 +1,11 @@
-import { ChartIcon, ChatIcon, GraphIcon, LogoMark, PipelineIcon } from "../icons.jsx";
+import { AuditIcon, ChartIcon, ChatIcon, GraphIcon, LogoMark, PipelineIcon } from "../icons.jsx";
 
 const NAV = [
   { id: "assistant", label: "Assistant", Icon: ChatIcon },
   { id: "graph", label: "Knowledge Graph", Icon: GraphIcon },
   { id: "evaluation", label: "Evaluation", Icon: ChartIcon },
   { id: "pipelines", label: "Pipelines", Icon: PipelineIcon },
+  { id: "audit", label: "Audit Logs", Icon: AuditIcon },
 ];
 
 export default function Sidebar({ active, onSelect, status }) {

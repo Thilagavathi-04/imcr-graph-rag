@@ -1,6 +1,6 @@
 {
   "kg_version": "v1.1",
-  "evaluated_at": "2026-12-16T15:39:21.295513+00:00",
+  "evaluated_at": "2026-12-16T15:47:01.190053+00:00",
   "api_base_url": "http://localhost:8000",
   "summary": {
     "total_questions": 38,
@@ -11,7 +11,7 @@
     "citation_accuracy": 0.9333,
     "refusal_accuracy": 1.0,
     "false_refusal_rate": 0.0333,
-    "avg_answer_keyword_coverage": 0.4472,
+    "avg_answer_keyword_coverage": 0.4283,
     "avg_grounding_score": 0.9667
   },
   "results": [
@@ -39,7 +39,7 @@
       "guideline_hit": true,
       "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.667,
+      "answer_keyword_hit_rate": 0.5,
       "primary_guideline": "Chronic Obstructive Pulmonary Disease",
       "matched_guidelines": [
         "Chronic Obstructive Pulmonary Disease"
@@ -444,7 +444,7 @@
       "guideline_hit": true,
       "cited_page_relevant": true,
       "citation_valid": true,
-      "answer_keyword_hit_rate": 0.8,
+      "answer_keyword_hit_rate": 0.4,
       "primary_guideline": "IMAGE Guided Management of Haemoptysis",
       "matched_guidelines": [
         "IMAGE Guided Management of Haemoptysis"

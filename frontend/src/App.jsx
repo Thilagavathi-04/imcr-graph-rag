@@ -3,6 +3,7 @@ import "./App.css";
 import { api } from "./api.js";
 import Sidebar from "./components/Sidebar.jsx";
 import AssistantSection from "./sections/AssistantSection.jsx";
+import AuditLogsSection from "./sections/AuditLogsSection.jsx";
 import EvaluationSection from "./sections/EvaluationSection.jsx";
 import GraphSection from "./sections/GraphSection.jsx";
 import PipelinesSection from "./sections/PipelinesSection.jsx";
@@ -32,6 +33,7 @@ export default function App() {
         {section === "graph" && <GraphSection onVersionChanged={refreshStatus} />}
         {section === "evaluation" && <EvaluationSection key={status?.kg_version || "eval"} />}
         {section === "pipelines" && <PipelinesSection status={status} />}
+        {section === "audit" && <AuditLogsSection />}
       </main>
     </div>
   );

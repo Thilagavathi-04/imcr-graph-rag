@@ -3,6 +3,16 @@
 All notable changes to the ICMR Knowledge Graph Q&A System will be documented in this file.
 Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.4.0] - 2026-12-16
+### Added
+- Shared append-only JSONL audit logger (`backend/shared/audit_log.py`) recording `qa_query` (including safe `refused` status, latency, citations, and grounding score), `kg_version_switch`, `ingestion_run`, and `evaluation_run` events.
+- Audit log endpoints `GET /audit/logs` (with `event_type`, `refused_only`, and `search` filters) and `GET /audit/logs/export` (`application/x-ndjson`) in `backend/qa_pipeline/api.py`, plus audit hooks in `ingestion_pipeline/run_ingestion.py` and `evaluation_pipeline/run_evaluation.py`.
+- **Audit Logs** sidebar section (`frontend/src/sections/AuditLogsSection.jsx`, `Sidebar.jsx`, `icons.jsx`, `api.js`, `App.jsx`, `App.css`) with KPI cards, filter pills, text search, refresh, and JSONL export.
+- Unit test `test_audit_log_recording_and_filtering` in `backend/tests/test_pipelines.py` (8/8 passing).
+
+### Changed
+- Updated `scripts/record_demo.py` and re-recorded `docs/icmr_graph_qa_demo.mp4` with slow, voiceover-friendly pacing (~2m45s, `<= 3 min`) covering Q&A, safe refusal, live `v1.0`/`v1.1` version rollback, evaluation metrics, pipelines, and audit logs.
+
 ## [1.3.0] - 2026-12-16
 ### Added
 - Shared KG version registry (`backend/shared/versioning.py`) tracking `snapshots/active_version.json`, semantic auto-bumping (`v1.0` -> `v1.1`), and snapshot/evaluation metadata listing.

@@ -1,13 +1,13 @@
 # ICMR Knowledge Graph Q&A Evaluation Report (v1.1)
 
-- **Evaluated At:** 2026-12-16T15:39:21.295513+00:00
+- **Evaluated At:** 2026-12-16T15:47:01.190053+00:00
 - **Total Questions:** 38 (30 answerable, 8 out-of-scope)
 - **Primary Guideline Condition Accuracy:** 93.3%
 - **Cited Page Relevance:** 93.3%
 - **Citation Provenance & Relevance Accuracy:** 93.3%
 - **Out-of-Scope Refusal Accuracy:** 100.0%
 - **False Refusal Rate:** 3.3%
-- **Avg Answer Keyword Coverage:** 44.7%
+- **Avg Answer Keyword Coverage:** 42.8%
 - **Avg Grounding Score:** 0.967
 
 ## Per-Question Results

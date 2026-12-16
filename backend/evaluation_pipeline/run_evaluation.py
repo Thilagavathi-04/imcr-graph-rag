@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
 
+from shared.audit_log import record_audit_event
 from shared.config import settings
 from shared.versioning import get_active_kg_version, normalize_version_tag
 from evaluation_pipeline.metrics import aggregate_metrics, evaluate_single
@@ -35,6 +37,7 @@ def run_evaluation(
     ds_path = dataset_path or (Path(__file__).parent / "dataset.json")
     questions = json.loads(ds_path.read_text(encoding="utf-8"))
 
+    t0 = time.perf_counter()
     results = []
     with httpx.Client(base_url=base_url, timeout=30.0) as client:
         active_ver = _detect_api_kg_version(client, kg_version)
@@ -85,6 +88,18 @@ def run_evaluation(
 
     print(f"[Evaluation] ({active_ver}) Summary: {json.dumps(summary, indent=2)}")
     print(f"[Evaluation] Saved reports -> {json_out} and {md_out}")
+    record_audit_event(
+        event_type="evaluation_run",
+        kg_version=active_ver,
+        summary=(
+            f"Evaluated {active_ver} on {summary['total_questions']} questions: "
+            f"Cond {summary['guideline_retrieval_accuracy']*100:.1f}%, "
+            f"Cite {summary['citation_accuracy']*100:.1f}%, "
+            f"Refusal {summary['refusal_accuracy']*100:.1f}%"
+        ),
+        latency_ms=(time.perf_counter() - t0) * 1000.0,
+        details=summary,
+    )
     return report
 
 

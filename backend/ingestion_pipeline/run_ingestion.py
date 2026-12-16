@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from pathlib import Path
 
+from shared.audit_log import record_audit_event
 from shared.config import settings
 from shared.schemas import SourceDocumentMeta
 from shared.versioning import next_kg_version, normalize_version_tag
@@ -52,9 +54,17 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.from_snapshot:
-        load_snapshot_to_neo4j(kg_version=args.kg_version, snapshot_dir=args.snapshot_dir)
+        res = load_snapshot_to_neo4j(kg_version=args.kg_version, snapshot_dir=args.snapshot_dir)
+        record_audit_event(
+            event_type="ingestion_run",
+            kg_version=res["kg_version"],
+            summary=f"Loaded snapshot {res['kg_version']} into Neo4j ({res['total_nodes']:,} nodes)",
+            latency_ms=float(res["elapsed_seconds"]) * 1000.0,
+            details={"mode": "from_snapshot", "total_nodes": res["total_nodes"], "total_relationships": res["total_relationships"]},
+        )
         return
 
+    t0 = time.perf_counter()
     target_version = _resolve_target_version(args.kg_version, args.bump, args.force)
     print(f"[Ingestion] Target KG version: {target_version}")
 
@@ -83,6 +93,20 @@ def main() -> None:
 
     if not args.skip_neo4j:
         load_to_neo4j(nodes, rels, kg_version=target_version)
+
+    record_audit_event(
+        event_type="ingestion_run",
+        kg_version=target_version,
+        summary=f"Ingested {len(metas)} PDFs into {target_version} ({manifest.total_nodes:,} nodes, {manifest.total_relationships:,} edges)",
+        status="success" if manifest.validation_passed else "error",
+        latency_ms=(time.perf_counter() - t0) * 1000.0,
+        details={
+            "documents": len(metas),
+            "total_nodes": manifest.total_nodes,
+            "total_relationships": manifest.total_relationships,
+            "validation_passed": manifest.validation_passed,
+        },
+    )
 
 
 if __name__ == "__main__":

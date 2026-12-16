@@ -12,6 +12,16 @@ export const api = {
   evalReport: () => getJson("/eval/report"),
   manifest: () => getJson("/kg/manifest"),
   kgVersions: () => getJson("/kg/versions"),
+  auditExportUrl: `${API_BASE}/audit/logs/export`,
+  auditLogs: (params = {}) => {
+    const qs = new URLSearchParams();
+    if (params.limit) qs.set("limit", String(params.limit));
+    if (params.event_type) qs.set("event_type", params.event_type);
+    if (params.refused_only) qs.set("refused_only", "true");
+    if (params.search) qs.set("search", params.search);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return getJson(`/audit/logs${suffix}`);
+  },
   switchVersion: async (kg_version) => {
     const res = await fetch(`${API_BASE}/kg/switch`, {
       method: "POST",

@@ -39,6 +39,14 @@ export const PipelineIcon = (p) => (
   </svg>
 );
 
+export const AuditIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+    <rect x="9" y="3" width="6" height="4" rx="1" />
+    <path d="M9 12h6M9 16h4" />
+  </svg>
+);
+
 export const SendIcon = (p) => (
   <svg {...base} {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />

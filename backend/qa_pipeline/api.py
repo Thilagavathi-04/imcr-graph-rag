@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import json
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel
 
+from shared.audit_log import default_audit_log_path, read_audit_logs, record_audit_event
 from shared.config import settings
 from shared.neo4j_client import Neo4jClient
 from shared.schemas import AskRequest, AskResponse
@@ -65,7 +68,30 @@ def health():
 def ask(req: AskRequest):
     if _neo4j_client is None:
         raise HTTPException(status_code=503, detail="Neo4j client not initialized")
-    return answer_question(req.question, top_k=req.top_k, client=_neo4j_client)
+    t0 = time.perf_counter()
+    resp = answer_question(req.question, top_k=req.top_k, client=_neo4j_client)
+    latency_ms = (time.perf_counter() - t0) * 1000.0
+    summary = (
+        f"Refused out-of-scope query: {req.question[:90]}"
+        if resp.refused
+        else f"{req.question[:80]} -> {resp.primary_guideline or 'ICMR STW'} ({len(resp.citations)} citations)"
+    )
+    record_audit_event(
+        event_type="qa_query",
+        kg_version=resp.kg_version,
+        summary=summary,
+        status="refused" if resp.refused else "success",
+        latency_ms=latency_ms,
+        details={
+            "question": req.question,
+            "refused": resp.refused,
+            "refusal_reason": resp.refusal_reason,
+            "primary_guideline": resp.primary_guideline,
+            "citation_count": len(resp.citations),
+            "grounding_score": resp.grounding_score,
+        },
+    )
+    return resp
 
 
 @app.get("/graph/stats")
@@ -116,10 +142,32 @@ def kg_switch(req: SwitchVersionRequest):
     if not manifest_path.exists():
         raise HTTPException(status_code=404, detail=f"Snapshot not found for version {target}")
 
+    prev_ver = get_active_kg_version()
     try:
         result = load_snapshot_to_neo4j(kg_version=target, clear_existing=True)
     except Exception as exc:
+        record_audit_event(
+            event_type="kg_version_switch",
+            kg_version=target,
+            summary=f"Failed switching active KG from {prev_ver} to {target}",
+            status="error",
+            details={"from_version": prev_ver, "to_version": target, "error": str(exc)},
+        )
         raise HTTPException(status_code=500, detail=f"Failed to switch Neo4j to {target}: {exc}")
+
+    record_audit_event(
+        event_type="kg_version_switch",
+        kg_version=result["kg_version"],
+        summary=f"Switched active KG from {prev_ver} to {result['kg_version']} ({result['total_nodes']:,} nodes)",
+        status="success",
+        latency_ms=float(result["elapsed_seconds"]) * 1000.0,
+        details={
+            "from_version": prev_ver,
+            "to_version": result["kg_version"],
+            "total_nodes": result["total_nodes"],
+            "total_relationships": result["total_relationships"],
+        },
+    )
 
     return {
         "switched_to": result["kg_version"],
@@ -127,6 +175,32 @@ def kg_switch(req: SwitchVersionRequest):
         "total_nodes": result["total_nodes"],
         "total_relationships": result["total_relationships"],
     }
+
+
+@app.get("/audit/logs")
+def get_audit_logs(
+    limit: int = 100,
+    event_type: str | None = None,
+    refused_only: bool = False,
+    search: str | None = None,
+):
+    return read_audit_logs(
+        limit=limit,
+        event_type=event_type,
+        refused_only=refused_only,
+        search=search,
+    )
+
+
+@app.get("/audit/logs/export")
+def export_audit_logs():
+    log_path = default_audit_log_path()
+    content = log_path.read_text(encoding="utf-8") if log_path.exists() else ""
+    return PlainTextResponse(
+        content=content,
+        media_type="application/x-ndjson",
+        headers={"Content-Disposition": 'attachment; filename="icmr_audit_logs.jsonl"'},
+    )
 
 
 @app.get("/kg/manifest")
