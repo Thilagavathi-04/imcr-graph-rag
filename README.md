@@ -2,6 +2,13 @@
 
 A modular, versioned Knowledge Graph & GraphRAG Q&A system built exclusively over **official ICMR Standard Treatment Workflows (STWs) and Clinical Treatment Guidelines**.
 
+## Demo
+
+<video controls preload="metadata" width="720">
+  <source src="docs/icmr_graph_qa_demo.mp4" type="video/mp4">
+  <a href="docs/icmr_graph_qa_demo.mp4">Watch the demo video</a>
+</video>
+
 ## Architecture (Three Independent Concerns)
 
 1. **`backend/ingestion_pipeline/`** — Non-overlapping official ICMR PDF discovery & SHA-256 deduplication, hybrid PDF extraction (PyMuPDF multi-column layout + vector coordinate box-to-box flowchart `LEADS_TO` extraction + `pdfplumber` tables + PaddleOCR for raster/scanned pages), front-matter/date/bibliography stripping, strict clinical entity/drug/dose extraction, entity resolution, provenance validation, versioned snapshot export (`snapshots/kg_v1.0/`), and `< 3s` `:Entity`-indexed Neo4j loading.
