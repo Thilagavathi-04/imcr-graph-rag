@@ -4,7 +4,7 @@ A modular, versioned Knowledge Graph & GraphRAG Q&A system built exclusively ove
 
 ## Demo video
 
-<video controls preload="metadata" width="720" src="https://github.com/user-attachments/assets/0ce9f864-1026-4ecc-b485-ba983b006e14"></video>
+[![Play demo video](docs/demo-video-thumbnail.png)](https://drive.google.com/file/d/15WVcOt6QzATrh6Hm9JuUg83yibPAIBkC/view?usp=sharing)
 
 ## Architecture (Three Independent Concerns)
 
