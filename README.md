@@ -2,12 +2,9 @@
 
 A modular, versioned Knowledge Graph & GraphRAG Q&A system built exclusively over **official ICMR Standard Treatment Workflows (STWs) and Clinical Treatment Guidelines**.
 
-## Demo
+## Demo video
 
-<video controls preload="metadata" width="720">
-  <source src="docs/icmr_graph_qa_demo.mp4" type="video/mp4">
-  <a href="docs/icmr_graph_qa_demo.mp4">Watch the demo video</a>
-</video>
+<video controls preload="metadata" width="720" src="https://github.com/user-attachments/assets/0ce9f864-1026-4ecc-b485-ba983b006e14"></video>
 
 ## Architecture (Three Independent Concerns)
 
@@ -68,8 +65,7 @@ uv run --no-sync --project backend python -m evaluation_pipeline.run_evaluation 
 uv run --no-sync --project backend pytest backend/tests/test_pipelines.py -v
 ```
 
-## Documentation & Demo
+## Documentation
 - [Architecture & Graph Schema](docs/architecture_and_design.md)
-- [Demo Video (<= 3 min, voiceover-paced)](docs/icmr_graph_qa_demo.mp4)
 - **Audit Logs**: Append-only JSONL provenance trail (`GET /audit/logs`, `GET /audit/logs/export`, and the **Audit Logs** UI section)
 - [Changelog](CHANGELOG.md)
